@@ -202,6 +202,7 @@
       color: var(--text-muted);
       box-shadow: 0 0 18px rgba(47, 123, 255, 0.45);
     }
+    .visit-counter small { display: block; font-size: 0.72rem; opacity: 0.7; margin-top: 2px; text-align: center; }
     .visit-counter strong { color: #ffffff; font-size: 1.1rem; text-shadow: 0 0 10px rgba(47, 123, 255, 0.9); }
 
 
@@ -291,7 +292,7 @@
           <p>Fundamentos de algoritmos, diagramas de flujo, variables, estructuras de control y lógica computacional.</p>
         </div>
         <div class="btn-group">
-          <a href="fundamentos.pdf" target="_blank" rel="noopener noreferrer" class="btn-manual">📄 PDF: Fundamentos de Programación ↗</a>
+          <a href="pdf/fundamentos.pdf" target="_blank" rel="noopener noreferrer" class="btn-manual">📄 PDF: Fundamentos de Programación ↗</a>
         </div>
       </article>
 
@@ -305,7 +306,7 @@
           <p>Programación orientada a objetos, clases, herencia, polimorfismo, manejo de excepciones y estructuras de datos.</p>
         </div>
         <div class="btn-group">
-          <a href="java.pdf" target="_blank" rel="noopener noreferrer" class="btn-manual">📄 PDF: Programación orientada a objetos con Java y UML ↗</a>
+          <a href="pdf/java.pdf" target="_blank" rel="noopener noreferrer" class="btn-manual">📄 PDF: Programación orientada a objetos con Java y UML ↗</a>
         </div>
       </article>
 
@@ -320,7 +321,7 @@
         </div>
         <div class="btn-group">
           <a href="https://developer.mozilla.org/es/docs/Learn_web_development" target="_blank" rel="noopener noreferrer" class="btn-manual">🌐 Guía en español: Aprende desarrollo web (MDN) ↗</a>
-          <a href="html-css.pdf" target="_blank" rel="noopener noreferrer" class="btn-manual">📄 PDF: Manual básico de HTML y CSS ↗</a>
+          <a href="pdf/html-css.pdf" target="_blank" rel="noopener noreferrer" class="btn-manual">📄 PDF: Manual básico de HTML y CSS ↗</a>
         </div>
       </article>
 
@@ -348,7 +349,7 @@
           <p>Gestión iterativa de proyectos, roles en Scrum, sprints, tableros Kanban y entrega continua de software.</p>
         </div>
         <div class="btn-group">
-          <a href="scrum.pdf" target="_blank" rel="noopener noreferrer" class="btn-manual">📄 PDF: Guía oficial de Scrum en español ↗</a>
+          <a href="pdf/scrum.pdf" target="_blank" rel="noopener noreferrer" class="btn-manual">📄 PDF: Guía oficial de Scrum en español ↗</a>
         </div>
       </article>
 
@@ -393,6 +394,22 @@
           <button class="btn-manual" onclick="abrirJuego()">🎮 Jugar ahora</button>
         </div>
       </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-tag">09 // PRÁCTICAS</span>
+            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          </div>
+          <h3>Prácticas</h3>
+          <p>Proyectos hechos en clase: dos juegos web para repasar programación y el manual de la práctica PokeWiki.</p>
+        </div>
+        <div class="btn-group">
+          <a href="practicas/serpientes.html" target="_blank" rel="noopener noreferrer" class="btn-manual">🐍 Serpientes y Escaleras ↗</a>
+          <a href="practicas/sopa.html" target="_blank" rel="noopener noreferrer" class="btn-manual">🔤 Sopa de Letras ↗</a>
+          <a href="practicas/pokewiki.docx" download class="btn-manual">📘 Manual PokeWiki (descargar) ⬇</a>
+        </div>
+      </article>
     </div>
   </main>
 
@@ -417,7 +434,7 @@
   </section>
 
   <!-- CONTADOR DE VISITAS -->
-  <div class="visit-counter">👁 Visitas a la página: <strong id="visit-count">...</strong></div>
+  <div class="visit-counter" role="status">👁 Visitas a la página: <strong id="visit-count">...</strong><small id="visit-note"></small></div>
 
   <script>
     function iniciarEntrada() {
@@ -551,23 +568,52 @@
       document.getElementById('g-lives').textContent = gano ? '❤️'.repeat(jVidas) : '💔';
     }
 
-    // Contador de visitas (counterapi.dev). Cambia NAMESPACE por un nombre único tuyo.
+    // Contador de visitas: prueba dos servicios gratuitos y, si ambos fallan, cuenta solo en este dispositivo.
+    // Cambia NAMESPACE por un nombre único tuyo.
     (async function contarVisitas() {
       const NAMESPACE = 'portal-programacion-mayleth-sanchez';
       const KEY = 'visitas';
       const el = document.getElementById('visit-count');
-      let yaContada = false;
-      try { yaContada = sessionStorage.getItem('visita-contada') === '1'; } catch (e) {}
-      // Solo suma 1 por sesión; si ya se contó, solo consulta el total
-      const url = `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/${yaContada ? '' : 'up'}`;
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        el.textContent = Number(data.count).toLocaleString('es-MX');
-        try { sessionStorage.setItem('visita-contada', '1'); } catch (e) {}
-      } catch (e) {
-        el.textContent = 'no disponible';
+      const nota = document.getElementById('visit-note');
+      const fmt = n => Number(n).toLocaleString('es-MX');
+      let contada = false;
+      try { contada = sessionStorage.getItem('visita-contada') === '1'; } catch (e) {}
+
+      const servicios = [
+        { url: m => `https://abacus.jasoncameron.dev/${m}/${NAMESPACE}/${KEY}`, suma: 'hit', lee: 'get', valor: d => d.value },
+        { url: m => `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/${m}`, suma: 'up', lee: '', valor: d => d.count }
+      ];
+      async function pedir(u) {
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 6000);
+        try {
+          const r = await fetch(u, { signal: ctl.signal });
+          if (!r.ok) throw new Error(r.status);
+          return await r.json();
+        } finally { clearTimeout(t); }
       }
+
+      for (const sv of servicios) {
+        try {
+          let d;
+          try { d = await pedir(sv.url(contada ? sv.lee : sv.suma)); }
+          catch (e) { if (!contada) throw e; d = await pedir(sv.url(sv.suma)); }
+          const n = sv.valor(d);
+          if (typeof n !== 'number' && isNaN(Number(n))) throw new Error('dato inválido');
+          el.textContent = fmt(n);
+          try { sessionStorage.setItem('visita-contada', '1'); } catch (e) {}
+          return;
+        } catch (e) { /* prueba el siguiente servicio */ }
+      }
+
+      // Plan B: contador local (solo cuenta las visitas de este navegador)
+      let local = 0;
+      try {
+        local = Number(localStorage.getItem('visitas-local') || 0);
+        if (!contada) { local++; localStorage.setItem('visitas-local', String(local)); sessionStorage.setItem('visita-contada', '1'); }
+      } catch (e) {}
+      el.textContent = fmt(local || 1);
+      nota.textContent = '(solo en este dispositivo; el contador general no respondió)';
     })();
   </script>
 </body>
