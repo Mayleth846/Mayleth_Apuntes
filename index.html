@@ -262,15 +262,6 @@
     @media (max-width: 760px) { .sp-layout { grid-template-columns: 1fr; } }
 
 
-    .option.sl { font-family: inherit; text-align: left; font-size: 0.92rem; }
-    .sl-board { display: grid; grid-template-columns: repeat(10, 1fr); border: 2px solid #fff; border-radius: 8px; overflow: hidden; }
-    .sl-cell { position: relative; aspect-ratio: 1; min-width: 0; background: #000; border: 1px solid rgba(255,255,255,0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .sl-cell.s { background: #7f1d1d; } .sl-cell.l { background: #065f46; }
-    .sl-cell small { position: absolute; top: 1px; left: 2px; font-size: clamp(7px, 1.1vw, 10px); opacity: 0.85; }
-    .sl-cell span { font-size: clamp(7px, 1.2vw, 11px); margin-top: 6px; }
-    .sl-toks { display: flex; flex-wrap: wrap; justify-content: center; }
-    .sl-tok { font-style: normal; font-size: clamp(9px, 1.7vw, 15px); line-height: 1; }
-    .sl-tok.act { outline: 2px solid #fde68a; border-radius: 50%; }
     .aj-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
     .aj-tabs .on { background: var(--neon-blue); box-shadow: 0 0 14px var(--neon-electric); }
     .aj-stage { border: 2px dashed rgba(255,255,255,0.6); border-radius: 16px; min-height: 170px; padding: 14px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-content: center; margin: 12px 0; }
@@ -442,7 +433,7 @@
           <p>Juegos para aprender jugando: serpientes y escaleras con preguntas, sopa de letras, números, colores y vocales. Incluye el manual PokeWiki.</p>
         </div>
         <div class="btn-group">
-          <button class="btn-manual" onclick="abrirSerp()">🐍 Serpientes y Escaleras</button>
+          <a href="https://sermserpientesy.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-manual">🐍 Serpientes y Escaleras (en línea) ↗</a>
           <button class="btn-manual" onclick="abrirSopa()">🔤 Sopa de Letras</button>
           <button class="btn-manual" onclick="abrirAprende()">🧒 Aprende Jugando</button>
           <a href="practicas/pokewiki.docx" download class="btn-manual">📘 Manual PokeWiki (descargar) ⬇</a>
@@ -489,28 +480,6 @@
     <div class="game-actions"><button class="btn-back" onclick="cerrarSopa()">← Volver al catálogo</button></div>
   </section>
 
-  <section id="screen-serp" class="game-box sopa-box hidden">
-    <h2>🐍 Serpientes y Escaleras 🪜</h2>
-    <p class="game-sub">Responde bien para lanzar el dado y llega primero a la casilla 100 (número exacto). Si caes en una serpiente, una pregunta de rescate te salva.</p>
-    <div class="sp-controls">
-      <select id="sl-n" aria-label="Jugadores"><option value="1">1 jugador</option><option value="2" selected>2 jugadores</option><option value="3">3 jugadores</option><option value="4">4 jugadores</option></select>
-      <select id="sl-diff" aria-label="Dificultad"><option value="all">Todas las preguntas</option><option value="f">Fácil</option><option value="m">Medio</option><option value="d">Difícil</option></select>
-      <button class="btn-back" onclick="slStart()">▶ Nueva partida</button>
-    </div>
-    <div class="game-stats"><span id="sl-turn"></span><span id="sl-dice">🎲 —</span><span id="sl-timer"></span></div>
-    <div class="sp-layout">
-      <div id="sl-board" class="sl-board" aria-label="Tablero"></div>
-      <div>
-        <strong id="sl-q"></strong>
-        <div id="sl-ans" style="display:grid;gap:8px;margin:12px 0"></div>
-        <button id="sl-go" class="btn-manual" onclick="slAsk('turn')">Comenzar turno</button>
-        <div id="sl-msg" class="game-msg" aria-live="polite"></div>
-        <div id="sl-players" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
-      </div>
-    </div>
-    <div class="game-actions"><button class="btn-back" onclick="cerrarSerp()">← Volver al catálogo</button></div>
-  </section>
-
   <section id="screen-aprende" class="game-box sopa-box hidden">
     <h2>🧒 Aprende Jugando</h2>
     <div class="aj-tabs">
@@ -548,8 +517,8 @@
       }, 1600);
     }
     function ocultarTodo() {
-      try { clearInterval(sl.t); clearInterval(sp.tick); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
-      ['screen-catalog', 'screen-lock', 'screen-game', 'screen-sopa', 'screen-serp', 'screen-aprende'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      try { clearInterval(sp.tick); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      ['screen-catalog', 'screen-lock', 'screen-game', 'screen-sopa', 'screen-aprende'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
     function volverInicio() {
       ocultarTodo();
@@ -798,113 +767,7 @@
       });
     })();
 
-    // ---- SERPIENTES Y ESCALERAS (en la misma pantalla) ----
     const G = id => document.getElementById(id);
-    const SL_SN = {16:6,47:26,49:11,56:53,62:19,87:24,93:73,95:75,98:78};
-    const SL_LD = {1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100};
-    const SL_AV = ['🐱','🐶','🦊','🐼'], SL_T = { f: 15, m: 20, d: 30 };
-    const SL_Q = [
-      ['f','¿Qué significa HTML?',['HyperText Markup Language','High Technology Modern Language','Home Tool Markup Language','Hyper Transfer Machine Language'],0],
-      ['f','¿Para qué sirve HTML?',['Para dar estructura al contenido de una página','Para editar videos','Para crear bases de datos','Para conectar Wi-Fi'],0],
-      ['f','¿Qué etiqueta crea un párrafo?',['<img>','<p>','<a>','<h1>'],1],
-      ['f','¿Qué etiqueta inserta una imagen?',['<img>','<p>','<body>','<title>'],0],
-      ['f','¿Qué etiqueta crea un enlace?',['<div>','<h2>','<a>','<br>'],2],
-      ['f','¿Qué significa CSS?',['Creative Style Software','Cascading Style Sheets','Computer System Script','Colorful Sheet Style'],1],
-      ['f','¿Qué propiedad cambia el color del texto?',['background','font-size','color','margin'],2],
-      ['f','¿Qué propiedad cambia el color de fondo?',['padding','background-color','font-family','border-radius'],1],
-      ['f','¿Qué lenguaje agrega interactividad a una página web?',['HTML','CSS','XML','JavaScript'],3],
-      ['f','¿Qué etiqueta contiene el contenido visible de una página?',['<head>','<body>','<meta>','<style>'],1],
-      ['m','¿Qué atributo identifica de forma única un elemento HTML?',['class','style','id','src'],2],
-      ['m','¿Para qué sirve margin en CSS?',['Espacio interior','Espacio exterior de un elemento','Color de borde','Tamaño de letra'],1],
-      ['m','¿Para qué sirve padding?',['Agregar espacio interior','Cambiar el tipo de letra','Alinear texto','Crear una animación'],0],
-      ['m','¿Qué propiedad permite redondear las esquinas?',['border-style','border-radius','corner-size','outline'],1],
-      ['m','¿Qué palabra declara una variable que puede cambiar en JavaScript?',['const','let','fixed','static'],1],
-      ['m','¿Qué palabra declara una constante?',['var','let','const','change'],2],
-      ['m','¿Qué estructura permite tomar decisiones?',['if','for','console','style'],0],
-      ['m','¿Qué ciclo repite instrucciones mientras una condición sea verdadera?',['switch','while','return','const'],1],
-      ['m','¿Qué es una función en JavaScript?',['Un bloque reutilizable de código','Un color CSS','Una etiqueta HTML','Un tipo de navegador'],0],
-      ['m','¿Qué selector CSS selecciona elementos por su clase?',['#nombre','.nombre','*nombre','@nombre'],1],
-      ['d','¿Cuál es la diferencia principal entre let y const?',['let no existe en JavaScript','const permite reasignar valores','let permite reasignar; const no','Son exactamente iguales'],2],
-      ['d','¿Qué devuelve una función sin instrucción return?',['0','undefined','false','null siempre'],1],
-      ['d','¿Qué método convierte una cadena JSON en objeto?',['JSON.stringify()','JSON.parse()','Object.toJSON()','parse.HTML()'],1],
-      ['d','¿Qué hace addEventListener()?',['Agrega un evento a un elemento','Crea una etiqueta HTML','Elimina una hoja CSS','Convierte texto a número'],0],
-      ['d','¿Qué diferencia hay entre == y ===?',['No existe diferencia','=== compara también el tipo de dato','== compara solo tipos','=== convierte ambos a texto'],1],
-      ['d','¿Qué representa NaN?',['Un número negativo','Not a Number','Una variable vacía','Un objeto nuevo'],1],
-      ['d','¿Qué hace display: flex en CSS?',['Activa un diseño flexible para organizar elementos','Oculta el elemento','Cambia el color del texto','Fija el elemento al borde'],0],
-      ['d','¿Qué unidad CSS es relativa a la fuente del elemento raíz?',['px','%','rem','vh'],2],
-      ['d','¿Qué método agrega un elemento al final de un arreglo?',['push()','pop()','shift()','slice()'],0],
-      ['d','¿Qué es una API?',['Una interfaz para que programas se comuniquen','Un lenguaje de estilos','Un tipo de imagen','Una etiqueta de título'],0]
-    ];
-    const sl = { pos: [], turn: 0, fin: false, used: [], qi: 0, qt: 'turn', busy: false, t: null, left: 0, diff: 'all' };
-
-    function abrirSerp() { ocultarTodo(); G('screen-serp').classList.remove('hidden'); slStart(); }
-    function cerrarSerp() { ocultarTodo(); G('screen-catalog').classList.remove('hidden'); }
-    function slStart() {
-      clearInterval(sl.t);
-      sl.pos = Array(+G('sl-n').value).fill(0); sl.turn = 0; sl.fin = false; sl.used = []; sl.busy = false; sl.diff = G('sl-diff').value;
-      G('sl-dice').textContent = '🎲 —';
-      slIdle('¡Responde bien para poder lanzar el dado!');
-    }
-    function slIdle(msg) {
-      G('sl-q').textContent = sl.fin ? '' : 'Turno de ' + SL_AV[sl.turn] + ' Jugador ' + (sl.turn + 1);
-      G('sl-ans').innerHTML = ''; G('sl-timer').textContent = '';
-      G('sl-go').classList.toggle('hidden', sl.fin);
-      G('sl-msg').textContent = msg; slRender();
-    }
-    function slRender() {
-      G('sl-turn').textContent = sl.fin ? '🏆 ¡Ganó ' + SL_AV[sl.turn] + '!' : 'Turno: ' + SL_AV[sl.turn];
-      const b = G('sl-board'); b.innerHTML = '';
-      for (let row = 9; row >= 0; row--) for (let col = 0; col < 10; col++) {
-        const n = row % 2 === 0 ? row * 10 + col + 1 : row * 10 + (9 - col) + 1;
-        const c = document.createElement('div');
-        c.className = 'sl-cell' + (SL_SN[n] ? ' s' : SL_LD[n] ? ' l' : '');
-        c.innerHTML = '<small>' + n + '</small>' + (SL_SN[n] ? '<span>🐍' + SL_SN[n] + '</span>' : SL_LD[n] ? '<span>🪜' + SL_LD[n] + '</span>' : '');
-        const t = document.createElement('div'); t.className = 'sl-toks';
-        sl.pos.forEach((p, i) => { if (p === n) { const k = document.createElement('i'); k.className = 'sl-tok' + (i === sl.turn && !sl.fin ? ' act' : ''); k.textContent = SL_AV[i]; t.appendChild(k); } });
-        c.appendChild(t); b.appendChild(c);
-      }
-      G('sl-players').innerHTML = sl.pos.map((p, i) => '<span class="sp-word' + (i === sl.turn ? ' done' : '') + '">' + SL_AV[i] + ' ' + (p || 'Inicio') + '</span>').join('');
-    }
-    function slAsk(t) {
-      sl.qt = t; sl.busy = false;
-      const all = SL_Q.map((q, i) => i).filter(i => sl.diff === 'all' || SL_Q[i][0] === sl.diff);
-      let free = all.filter(i => !sl.used.includes(i));
-      if (!free.length) { sl.used = []; free = all; }
-      sl.qi = free[Math.floor(Math.random() * free.length)]; sl.used.push(sl.qi);
-      const q = SL_Q[sl.qi]; sl.left = SL_T[q[0]];
-      G('sl-q').textContent = (t === 'turn' ? '🧠 ' : '🐍 Rescate: ') + q[1];
-      const box = G('sl-ans'); box.innerHTML = '';
-      q[2].forEach((a, i) => { const b = document.createElement('button'); b.className = 'option sl'; b.textContent = a; b.onclick = () => slAnswer(i); box.appendChild(b); });
-      G('sl-go').classList.add('hidden');
-      G('sl-msg').textContent = 'Elige una respuesta antes de que termine el tiempo.';
-      G('sl-timer').textContent = '⏳ ' + sl.left + ' s';
-      clearInterval(sl.t);
-      sl.t = setInterval(() => { sl.left--; G('sl-timer').textContent = '⏳ ' + Math.max(sl.left, 0) + ' s'; if (sl.left <= 0) { clearInterval(sl.t); slAnswer(-1); } }, 1000);
-    }
-    function slAnswer(i) {
-      if (sl.busy) return; sl.busy = true; clearInterval(sl.t);
-      const q = SL_Q[sl.qi], ok = i === q[3], bs = G('sl-ans').children, msg = G('sl-msg');
-      for (const b of bs) b.disabled = true;
-      bs[q[3]].classList.add('ok'); if (!ok && i >= 0) bs[i].classList.add('bad');
-      const pre = i === -1 ? '¡Se acabó el tiempo! ' : ok ? '¡Correcto! ' : 'Incorrecto. ';
-      if (sl.qt === 'turn') {
-        if (ok) { msg.textContent = pre + 'Ahora lanzas el dado.'; setTimeout(slRoll, 1000); }
-        else { msg.textContent = pre + 'Pierdes el turno.'; setTimeout(slNext, 1700); }
-      } else if (ok) { msg.textContent = pre + 'Te salvaste de la serpiente.'; setTimeout(slNext, 1500); }
-      else { sl.pos[sl.turn] = SL_SN[sl.pos[sl.turn]]; msg.textContent = pre + 'Bajas a la casilla ' + sl.pos[sl.turn] + '.'; slRender(); setTimeout(slNext, 1800); }
-    }
-    function slRoll() {
-      const r = Math.floor(Math.random() * 6) + 1, t = sl.pos[sl.turn] + r, msg = G('sl-msg');
-      G('sl-dice').textContent = '🎲 ' + r; G('sl-ans').innerHTML = ''; G('sl-timer').textContent = '';
-      if (t > 100) { msg.textContent = 'Salió ' + r + '. Necesitas el número exacto para llegar a 100.'; setTimeout(slNext, 1600); return; }
-      sl.pos[sl.turn] = t;
-      if (SL_SN[t]) { msg.textContent = 'Salió ' + r + ' y caíste en la serpiente de la ' + t + '. ¡Responde para salvarte!'; slRender(); setTimeout(() => slAsk('rescue'), 1500); return; }
-      let txt = 'Salió ' + r + '. Avanzas a la casilla ' + t + '.';
-      if (SL_LD[t]) { sl.pos[sl.turn] = SL_LD[t]; txt = '¡Escalera! Subes de ' + t + ' a ' + SL_LD[t] + '.'; }
-      if (sl.pos[sl.turn] === 100) { sl.fin = true; slIdle('🏆 ¡Llegaste a la casilla 100 y ganaste!'); return; }
-      msg.textContent = txt; slRender(); setTimeout(slNext, 1600);
-    }
-    function slNext() { if (sl.fin) return; sl.turn = (sl.turn + 1) % sl.pos.length; slIdle('Responde correctamente para lanzar el dado.'); }
 
     // ---- APRENDE JUGANDO ----
     const AJ_PAL = [['#fef3c7','#f59e0b','#92400e'],['#e0f2fe','#0ea5e9','#075985'],['#fce7f3','#ec4899','#9d174d'],['#dcfce7','#22c55e','#166534'],['#ede9fe','#8b5cf6','#5b21b6']];
