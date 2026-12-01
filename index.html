@@ -247,6 +247,20 @@
     .game-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
     @media (max-width: 480px) { .options { grid-template-columns: 1fr; } }
 
+
+    .sopa-box { max-width: 980px; }
+    .sp-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
+    .sp-controls select { background: #000; color: #fff; border: 1.5px solid var(--border-white); border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; }
+    .sp-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(200px, 0.8fr); gap: 18px; text-align: left; align-items: start; }
+    #sp-board { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; touch-action: none; user-select: none; }
+    .sp-cell { aspect-ratio: 1; min-width: 0; background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 6px; font-weight: 800; font-size: clamp(10px, 2vw, 16px); display: grid; place-items: center; padding: 0; cursor: pointer; font-family: inherit; }
+    .sp-cell.sel { background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-electric); }
+    .sp-cell.found { background: #0a7a3c; border-color: #fff; }
+    #sp-words { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sp-word { padding: 6px 10px; border: 1px solid #fff; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .sp-word.done { background: #0a7a3c; text-decoration: line-through; }
+    @media (max-width: 760px) { .sp-layout { grid-template-columns: 1fr; } }
+
     @keyframes pulse { 0%, 100% { transform: scale(0.8); opacity: 0.4; } 50% { transform: scale(1.25); opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -402,11 +416,10 @@
             <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
           </div>
           <h3>Prácticas</h3>
-          <p>Proyectos hechos en clase: dos juegos web para repasar programación y el manual de la práctica PokeWiki.</p>
+          <p>Proyectos hechos en clase: la sopa de letras para repasar vocabulario de programación y el manual de la práctica PokeWiki.</p>
         </div>
         <div class="btn-group">
-          <a href="practicas/serpientes.html" target="_blank" rel="noopener noreferrer" class="btn-manual">🐍 Serpientes y Escaleras ↗</a>
-          <a href="practicas/sopa.html" target="_blank" rel="noopener noreferrer" class="btn-manual">🔤 Sopa de Letras ↗</a>
+          <button class="btn-manual" onclick="abrirSopa()">🔤 Jugar Sopa de Letras</button>
           <a href="practicas/pokewiki.docx" download class="btn-manual">📘 Manual PokeWiki (descargar) ⬇</a>
         </div>
       </article>
@@ -433,6 +446,24 @@
     </div>
   </section>
 
+  <section id="screen-sopa" class="game-box sopa-box hidden">
+    <h2>🔤 Sopa de Letras</h2>
+    <p class="game-sub">Toca la primera y la última letra de una palabra, o arrastra el dedo/mouse en línea recta. Pueden estar al derecho, al revés, en vertical o en diagonal.</p>
+    <div class="sp-controls">
+      <select id="sp-level" aria-label="Dificultad" onchange="spMake()"><option value="easy">Fácil</option><option value="medium">Medio</option><option value="hard">Difícil</option></select>
+      <select id="sp-topic" aria-label="Tema" onchange="spMake()"><option value="mix">Mezcladas</option><option value="basics">Conceptos básicos</option><option value="web">Desarrollo web</option><option value="code">Código y lógica</option><option value="devices">Tecnología</option></select>
+      <button class="btn-back" onclick="spMake()">🔄 Nueva partida</button>
+      <button class="btn-back" onclick="spHint()">💡 Pista</button>
+    </div>
+    <div class="game-stats"><span id="sp-score">⭐ 0</span><span id="sp-time">⏱ 00:00</span><span id="sp-prog">0/0</span></div>
+    <div class="sp-layout">
+      <div id="sp-board" aria-label="Sopa de letras"></div>
+      <div><strong>Palabras por encontrar (+10 puntos)</strong><div id="sp-words" style="margin-top:10px"></div></div>
+    </div>
+    <div id="sp-msg" class="game-msg" aria-live="polite"></div>
+    <div class="game-actions"><button class="btn-back" onclick="cerrarSopa()">← Volver al catálogo</button></div>
+  </section>
+
   <!-- CONTADOR DE VISITAS -->
   <div class="visit-counter" role="status">👁 Visitas a la página: <strong id="visit-count">...</strong><small id="visit-note"></small></div>
 
@@ -452,7 +483,7 @@
       }, 1600);
     }
     function ocultarTodo() {
-      ['screen-catalog', 'screen-lock', 'screen-game'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['screen-catalog', 'screen-lock', 'screen-game', 'screen-sopa'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
     function volverInicio() {
       ocultarTodo();
@@ -567,6 +598,139 @@
       document.getElementById('g-end-text').textContent = 'Puntaje: ' + jPuntos + ' de ' + (PREGUNTAS.length * 10) + '. ' + (gano ? '¡Buen trabajo!' : 'Repasa el material e inténtalo otra vez.');
       document.getElementById('g-lives').textContent = gano ? '❤️'.repeat(jVidas) : '💔';
     }
+
+    // ---- SOPA DE LETRAS ----
+    const SP_BANK = {
+      basics: ['ALGORITMO','VARIABLE','CONSTANTE','FUNCION','DATO','PROGRAMA','CODIGO','LOGICA','BUCLE','CONDICION','PROCESO','INSTRUCCION','OPERADOR','ARREGLO','LISTA','TEXTO','NUMERO','BOOLEANO','ENTRADA','SALIDA','ERROR','PRUEBA','DEBUG','SINTAXIS','COMPILAR'],
+      web: ['HTML','CSS','JAVASCRIPT','PAGINA','NAVEGADOR','ETIQUETA','ESTILO','ENLACE','IMAGEN','BOTON','FORMULARIO','SERVIDOR','INTERNET','DOMINIO','URL','FRONTEND','BACKEND','RESPONSIVE','DISENO','WEB','COOKIE','PROTOCOLO'],
+      code: ['PYTHON','JAVA','PHP','RUBY','SQL','SCRATCH','VARIABLE','FUNCION','CLASE','OBJETO','METODO','CICLO','BUCLE','IF','ELSE','RETURN','ARRAY','STRING','BOOLEANO','DEBUG','SCRIPT','COMANDO','IDE','LIBRERIA'],
+      devices: ['COMPUTADORA','TECLADO','RATON','PANTALLA','MONITOR','CPU','MEMORIA','DISCO','ARCHIVO','CARPETA','SOFTWARE','HARDWARE','SISTEMA','RED','ROUTER','IMPRESORA','TABLET','CELULAR','PROCESADOR','USB','NUBE','DATOS']
+    };
+    const SP_LV = { easy: { size: 10, count: 8 }, medium: { size: 13, count: 14 }, hard: { size: 16, count: 20 } };
+    const SP_DIRS = [[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+    const sp = { grid: [], placed: [], found: new Set(), sel: [], start: null, first: null, drag: false, moved: false, score: 0, secs: 0, tick: null, words: [] };
+    const spShuffle = a => [...a].sort(() => Math.random() - 0.5);
+
+    function abrirSopa() {
+      ocultarTodo();
+      document.getElementById('screen-sopa').classList.remove('hidden');
+      spMake();
+    }
+    function cerrarSopa() {
+      clearInterval(sp.tick);
+      ocultarTodo();
+      document.getElementById('screen-catalog').classList.remove('hidden');
+    }
+    function spMake() {
+      const cfg = SP_LV[document.getElementById('sp-level').value], size = cfg.size;
+      const topic = document.getElementById('sp-topic').value;
+      const pool = topic === 'mix' ? Object.values(SP_BANK).flat() : SP_BANK[topic];
+      const words = spShuffle([...new Set(pool)].filter(w => w.length <= size)).slice(0, cfg.count).sort((a, b) => b.length - a.length);
+      sp.grid = Array.from({ length: size }, () => Array(size).fill(''));
+      sp.placed = [];
+      for (const w of words) {
+        const opts = [];
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) for (const [dr, dc] of SP_DIRS) {
+          let ok = true;
+          for (let i = 0; i < w.length && ok; i++) {
+            const y = r + dr * i, x = c + dc * i;
+            if (y < 0 || x < 0 || y >= size || x >= size || (sp.grid[y][x] && sp.grid[y][x] !== w[i])) ok = false;
+          }
+          if (ok) opts.push([r, c, dr, dc]);
+        }
+        if (!opts.length) continue;
+        const [r, c, dr, dc] = opts[Math.floor(Math.random() * opts.length)], cells = [];
+        for (let i = 0; i < w.length; i++) { sp.grid[r + dr * i][c + dc * i] = w[i]; cells.push([r + dr * i, c + dc * i]); }
+        sp.placed.push({ word: w, cells });
+      }
+      sp.words = sp.placed.map(p => p.word);
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!sp.grid[r][c]) sp.grid[r][c] = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+      sp.found.clear(); sp.sel = []; sp.start = null; sp.first = null; sp.score = 0; sp.secs = 0;
+      const board = document.getElementById('sp-board');
+      board.style.setProperty('--n', size);
+      board.innerHTML = '';
+      sp.grid.forEach((row, r) => row.forEach((ch, c) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'sp-cell'; b.textContent = ch; b.dataset.r = r; b.dataset.c = c;
+        board.appendChild(b);
+      }));
+      spWords(); spStats();
+      document.getElementById('sp-msg').textContent = '¡Lista la sopa! Busca las palabras de la derecha.';
+      clearInterval(sp.tick);
+      sp.tick = setInterval(() => { sp.secs++; spStats(); }, 1000);
+    }
+    function spStats() {
+      const m = String(Math.floor(sp.secs / 60)).padStart(2, '0'), s = String(sp.secs % 60).padStart(2, '0');
+      document.getElementById('sp-score').textContent = '⭐ ' + sp.score;
+      document.getElementById('sp-time').textContent = '⏱ ' + m + ':' + s;
+      document.getElementById('sp-prog').textContent = sp.found.size + '/' + sp.words.length;
+    }
+    function spWords() {
+      document.getElementById('sp-words').innerHTML = sp.words.map(w => '<span class="sp-word' + (sp.found.has(w) ? ' done' : '') + '">' + (sp.found.has(w) ? '✓ ' : '') + w + '</span>').join('');
+    }
+    function spLine(a, b) {
+      let dr = b[0] - a[0], dc = b[1] - a[1];
+      const n = Math.max(Math.abs(dr), Math.abs(dc));
+      if (n === 0) return [a];
+      if (!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return [a];
+      dr = Math.sign(dr); dc = Math.sign(dc);
+      return Array.from({ length: n + 1 }, (_, i) => [a[0] + dr * i, a[1] + dc * i]);
+    }
+    function spPaint() {
+      const marcadas = new Set();
+      sp.placed.filter(p => sp.found.has(p.word)).forEach(p => p.cells.forEach(q => marcadas.add(q[0] + ',' + q[1])));
+      document.querySelectorAll('.sp-cell').forEach(el => {
+        const k = el.dataset.r + ',' + el.dataset.c;
+        el.classList.toggle('sel', sp.sel.some(p => p[0] + ',' + p[1] === k));
+        el.classList.toggle('found', marcadas.has(k));
+      });
+    }
+    function spCheck() {
+      const msg = document.getElementById('sp-msg');
+      const w = sp.sel.map(([r, c]) => sp.grid[r][c]).join('');
+      const rev = w.split('').reverse().join('');
+      const hit = sp.sel.length > 1 && sp.placed.find(p => !sp.found.has(p.word) && (p.word === w || p.word === rev));
+      if (hit) {
+        sp.found.add(hit.word); sp.score += 10;
+        msg.textContent = '¡Muy bien! Encontraste ' + hit.word + ' (+10 puntos)';
+        if (sp.found.size === sp.words.length) {
+          clearInterval(sp.tick);
+          msg.textContent = '🏆 ¡Lo lograste! Terminaste en ' + document.getElementById('sp-time').textContent.replace('⏱ ', '') + ' con ' + sp.score + ' puntos.';
+        }
+      } else {
+        msg.textContent = sp.sel.length > 1 ? 'Esa selección no es una palabra de la lista. ¡Inténtalo otra vez!' : 'Selecciona en línea recta (horizontal, vertical o diagonal).';
+      }
+      sp.sel = []; sp.first = null; spWords(); spStats(); spPaint();
+    }
+    function spHint() {
+      const p = sp.placed.find(x => !sp.found.has(x.word));
+      document.getElementById('sp-msg').textContent = p ? 'Pista: ' + p.word.length + ' letras. Empieza cerca de la fila ' + (p.cells[0][0] + 1) + ', columna ' + (p.cells[0][1] + 1) + '.' : '¡Ya encontraste todas!';
+    }
+    (function spEventos() {
+      const board = document.getElementById('sp-board');
+      board.addEventListener('pointerdown', e => {
+        const c = e.target.closest('.sp-cell'); if (!c) return;
+        e.preventDefault();
+        if (c.releasePointerCapture) { try { c.releasePointerCapture(e.pointerId); } catch (x) {} }
+        sp.drag = true; sp.moved = false; sp.start = [+c.dataset.r, +c.dataset.c];
+        if (!sp.first) { sp.sel = [sp.start]; spPaint(); }
+      });
+      board.addEventListener('pointermove', e => {
+        if (!sp.drag) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY), c = el && el.closest ? el.closest('.sp-cell') : null;
+        if (!c) return;
+        const p = [+c.dataset.r, +c.dataset.c];
+        if (!sp.moved && p[0] === sp.start[0] && p[1] === sp.start[1]) return;
+        sp.moved = true; sp.first = null; sp.sel = spLine(sp.start, p); spPaint();
+      });
+      document.addEventListener('pointerup', () => {
+        if (!sp.drag) return;
+        sp.drag = false;
+        if (sp.moved) { spCheck(); return; }
+        if (sp.first) { sp.sel = spLine(sp.first, sp.start); spCheck(); }
+        else { sp.first = sp.start; sp.sel = [sp.start]; spPaint(); }
+      });
+    })();
 
     // Contador de visitas: prueba dos servicios gratuitos y, si ambos fallan, cuenta solo en este dispositivo.
     // Cambia NAMESPACE por un nombre único tuyo.
