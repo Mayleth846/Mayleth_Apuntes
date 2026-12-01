@@ -275,6 +275,18 @@
     .aj-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .aj-opts .option { font-size: 1.5rem; font-family: inherit; padding: 16px 8px; }
 
+
+    .btn-back:disabled { opacity: 0.5; cursor: not-allowed; }
+    .lt-cur { font-size: 3.4rem; border: 2px solid #fff; border-radius: 16px; padding: 14px; max-width: 200px; margin: 12px auto 6px; box-shadow: 0 0 18px rgba(47,123,255,0.5); }
+    .lt-dato { border: 1.5px dashed #fff; border-radius: 12px; padding: 12px; font-size: 0.9rem; color: var(--text-muted); max-width: 580px; margin: 10px auto 14px; line-height: 1.5; }
+    .lt-players { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .lt-p { border: 1.5px solid rgba(255,255,255,0.6); border-radius: 14px; padding: 12px; }
+    .lt-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .lt-card { background: #000; color: #fff; border: 1.5px solid #fff; border-radius: 10px; padding: 10px 2px; font-size: 1.6rem; cursor: pointer; font-family: inherit; }
+    .lt-card span { display: block; font-size: 0.6rem; margin-top: 4px; font-weight: 700; }
+    .lt-card.on { background: #0a7a3c; }
+    @media (max-width: 600px) { .lt-players { grid-template-columns: 1fr; } }
+
     @keyframes pulse { 0%, 100% { transform: scale(0.8); opacity: 0.4; } 50% { transform: scale(1.25); opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -430,12 +442,13 @@
             <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
           </div>
           <h3>Actividades lúdicas</h3>
-          <p>Juegos para aprender jugando: serpientes y escaleras con preguntas, sopa de letras, números, colores y vocales. Incluye el manual PokeWiki.</p>
+          <p>Juegos para aprender jugando: serpientes y escaleras con preguntas, sopa de letras, lotería, números, colores y vocales. Incluye el manual PokeWiki.</p>
         </div>
         <div class="btn-group">
           <a href="https://sermserpientesy.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-manual">🐍 Serpientes y Escaleras (en línea) ↗</a>
           <button class="btn-manual" onclick="abrirSopa()">🔤 Sopa de Letras</button>
           <button class="btn-manual" onclick="abrirAprende()">🧒 Aprende Jugando</button>
+          <button class="btn-manual" onclick="abrirLot()">🎴 Lotería de Programación</button>
           <a href="practicas/pokewiki.docx" download class="btn-manual">📘 Manual PokeWiki (descargar) ⬇</a>
         </div>
       </article>
@@ -498,6 +511,25 @@
     </div>
   </section>
 
+  <section id="screen-lot" class="game-box sopa-box hidden">
+    <h2>🎴 Lotería de Programación</h2>
+    <p class="game-sub">¡Juega contra el BOT! Saca una carta, márcala en tu tablero y completa las 16 primero.</p>
+    <div id="lt-cur" class="lt-cur">❀</div>
+    <strong id="lt-name">¡Presiona comenzar!</strong>
+    <div id="lt-dato" class="lt-dato"></div>
+    <div class="game-actions" style="margin-top:0">
+      <button id="lt-start" class="btn-back" onclick="ltStart()">🎮 Comenzar partida</button>
+      <button id="lt-draw" class="btn-back" onclick="ltDraw()" disabled>🎴 Sacar carta</button>
+      <button class="btn-back" onclick="ltReset('¡Partida nueva! Que gane la mejor 💕')">🔄 Reiniciar</button>
+    </div>
+    <div class="lt-players">
+      <div class="lt-p"><h3>🎀 Tú</h3><p>Cartas marcadas: <span id="lt-pj">0</span>/16</p><div id="lt-tj" class="lt-board"></div></div>
+      <div class="lt-p"><h3>🤖 BOT</h3><p>Cartas marcadas: <span id="lt-pb">0</span>/16</p><div id="lt-tb" class="lt-board"></div></div>
+    </div>
+    <div id="lt-msg" class="game-msg" aria-live="polite" style="font-weight:700"></div>
+    <div class="game-actions"><button class="btn-back" onclick="cerrarLot()">← Volver al catálogo</button></div>
+  </section>
+
   <!-- CONTADOR DE VISITAS -->
   <div class="visit-counter" role="status">👁 Visitas a la página: <strong id="visit-count">...</strong><small id="visit-note"></small></div>
 
@@ -517,8 +549,8 @@
       }, 1600);
     }
     function ocultarTodo() {
-      try { clearInterval(sp.tick); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
-      ['screen-catalog', 'screen-lock', 'screen-game', 'screen-sopa', 'screen-aprende'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      try { clearInterval(sp.tick); clearTimeout(lt.t); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      ['screen-catalog', 'screen-lock', 'screen-game', 'screen-sopa', 'screen-aprende', 'screen-lot'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
     function volverInicio() {
       ocultarTodo();
@@ -864,6 +896,100 @@
         });
       }
       ajHablar(ajInstr(), 1.1);
+    }
+
+    // ---- LOTERÍA DE PROGRAMACIÓN ----
+    const LT = [
+      ['HTML','🌐','HTML significa HyperText Markup Language. Se utiliza para organizar el contenido de una página web, como títulos, párrafos, imágenes y enlaces.'],
+      ['CSS','🎨','CSS significa Cascading Style Sheets. Sirve para darle diseño a una página web: colores, tamaños, tipos de letra y distribución de los elementos.'],
+      ['JavaScript','💛','JavaScript permite agregar interactividad a las páginas web, por ejemplo botones, menús, juegos y mensajes que responden a lo que hace el usuario.'],
+      ['Python','🐍','Python es un lenguaje conocido por tener una sintaxis sencilla y fácil de leer. Se usa en automatización, análisis de datos, inteligencia artificial y desarrollo web.'],
+      ['Java','☕','Java es un lenguaje de programación orientado a objetos. Se utiliza en aplicaciones empresariales, programas de escritorio y desarrollo para Android.'],
+      ['PHP','🐘','PHP es un lenguaje que se ejecuta principalmente en el servidor. Se usa para crear páginas web dinámicas y trabajar con bases de datos.'],
+      ['C++','⚙️','C++ es un lenguaje de propósito general que permite trabajar cerca del hardware. Se utiliza en videojuegos, programas de alto rendimiento y sistemas.'],
+      ['SQL','🗄️','SQL significa Structured Query Language. Permite consultar, agregar, modificar y organizar información dentro de bases de datos relacionales.'],
+      ['Visual Studio Code','💻','Visual Studio Code es un editor de código. Ayuda a escribir y organizar programas, y ofrece herramientas como resaltado de sintaxis y extensiones.'],
+      ['Google Chrome','🌍','Google Chrome es un navegador web. Además de visitar páginas, incluye herramientas para desarrolladores que permiten revisar y depurar sitios web.'],
+      ['Etiqueta','🏷️','En HTML, una etiqueta indica qué tipo de elemento se está creando. Por ejemplo, <h1> se usa para un encabezado principal y <p> para un párrafo.'],
+      ['Variable','📦','Una variable es un espacio con nombre donde un programa guarda un dato. Su valor puede utilizarse y, en muchos lenguajes, cambiar durante la ejecución.'],
+      ['Función','🔧','Una función es un bloque de código que realiza una tarea. Puede reutilizarse llamándola por su nombre y, en algunos casos, recibir datos y devolver un resultado.'],
+      ['Algoritmo','🧩','Un algoritmo es una serie ordenada de pasos para resolver un problema o completar una tarea. No tiene que estar escrito necesariamente en un lenguaje de programación.'],
+      ['Base de datos','📊','Una base de datos permite almacenar y organizar información para consultarla y actualizarla. Por ejemplo, puede guardar usuarios, productos o calificaciones.'],
+      ['Código','⌨️','El código fuente es el conjunto de instrucciones que escribe una persona para indicarle a una computadora qué tareas debe realizar.']
+    ];
+    const lt = { tj: [], tb: [], sal: [], mj: [], mb: [], on: false, bot: false, t: null };
+    const ltMix = () => [...LT].sort(() => Math.random() - 0.5);
+
+    function abrirLot() { ocultarTodo(); G('screen-lot').classList.remove('hidden'); ltReset('¡Prepárate para jugar! 💗'); }
+    function cerrarLot() { ocultarTodo(); G('screen-catalog').classList.remove('hidden'); }
+    function ltReset(msg) {
+      clearTimeout(lt.t);
+      lt.on = false; lt.bot = false; lt.sal = []; lt.mj = []; lt.mb = [];
+      lt.tj = ltMix(); lt.tb = ltMix();
+      G('lt-pj').textContent = '0'; G('lt-pb').textContent = '0';
+      G('lt-cur').textContent = '❀'; G('lt-name').textContent = '¡Presiona comenzar!';
+      G('lt-dato').textContent = '💡 Aquí aparecerá un dato curioso de cada carta cuando la saques.';
+      G('lt-msg').textContent = msg || '';
+      G('lt-start').disabled = false; G('lt-draw').disabled = true;
+      ['tj', 'tb'].forEach(k => {
+        const box = G('lt-' + k); box.innerHTML = '';
+        lt[k].forEach((c, i) => {
+          const e = document.createElement('div'); e.className = 'lt-card';
+          e.innerHTML = c[1] + '<span>' + c[0] + '</span>';
+          if (k === 'tj') e.onclick = () => ltMarkP(i, e);
+          box.appendChild(e);
+        });
+      });
+    }
+    function ltStart() {
+      if (lt.on) return;
+      ltReset('¡La partida ha comenzado! Mucha suerte 💕');
+      lt.on = true; G('lt-start').disabled = true; G('lt-draw').disabled = false;
+    }
+    function ltStop() { clearTimeout(lt.t); G('lt-draw').disabled = true; G('lt-start').disabled = false; }
+    function ltCheck() {
+      if (!lt.on) return;
+      if (lt.mj.length === 16) { lt.on = false; G('lt-msg').textContent = '🎉 ¡LOTERÍA! ¡GANASTE! Eres una experta 💗'; ltStop(); }
+      else if (lt.mb.length === 16) { lt.on = false; G('lt-msg').textContent = '🤖 ¡El BOT ganó! Inténtalo otra vez 💻'; ltStop(); }
+    }
+    function ltEnd() {
+      lt.on = false; ltStop();
+      G('lt-msg').textContent = '¡Se acabaron las cartas! 🤖 Tú: ' + lt.mj.length + ' | BOT: ' + lt.mb.length;
+    }
+    function ltMarkP(i, el) {
+      if (!lt.on) return;
+      const c = lt.tj[i];
+      if (!lt.sal.some(s => s[0] === c[0]) || lt.mj.includes(c[0])) return;
+      lt.mj.push(c[0]); el.classList.add('on'); G('lt-pj').textContent = lt.mj.length; ltCheck();
+    }
+    function ltBot(c) {
+      if (!lt.on) return;
+      const i = lt.tb.findIndex(x => x[0] === c[0]);
+      if (i !== -1 && !lt.mb.includes(c[0])) {
+        lt.mb.push(c[0]); G('lt-tb').children[i].classList.add('on'); G('lt-pb').textContent = lt.mb.length;
+      }
+      ltCheck();
+    }
+    function ltDraw() {
+      if (!lt.on || lt.bot) return;
+      G('lt-draw').disabled = true;
+      if (lt.sal.length === LT.length) { ltEnd(); return; }
+      const free = LT.filter(c => !lt.sal.some(s => s[0] === c[0]));
+      const c = free[Math.floor(Math.random() * free.length)];
+      lt.sal.push(c);
+      G('lt-cur').textContent = c[1]; G('lt-name').textContent = c[0];
+      G('lt-dato').textContent = '💡 ¿Sabías que...? ' + c[2];
+      G('lt-msg').textContent = '¡Salió ' + c[0] + '! Busca tu carta 🎀';
+      const i = lt.tj.findIndex(x => x[0] === c[0]);
+      if (i !== -1) ltMarkP(i, G('lt-tj').children[i]);
+      if (!lt.on) return;
+      lt.bot = true; G('lt-msg').textContent = '🤖 El BOT está buscando su carta...';
+      lt.t = setTimeout(() => {
+        ltBot(c); lt.bot = false;
+        if (!lt.on) return;
+        if (lt.sal.length === LT.length) ltEnd();
+        else { G('lt-msg').textContent = '¡Tu turno! Presiona sacar carta 💗'; G('lt-draw').disabled = false; }
+      }, 1000);
     }
 
     // Contador de visitas: prueba dos servicios gratuitos y, si ambos fallan, cuenta solo en este dispositivo.
