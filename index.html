@@ -287,6 +287,13 @@
     .lt-card.on { background: #0a7a3c; }
     @media (max-width: 600px) { .lt-players { grid-template-columns: 1fr; } }
 
+
+    .lt-timer { font-size: 1.8rem; font-weight: 800; color: #8fb8ff; margin: 6px 0 14px; }
+    .lt-timer.low { color: #ff8da1; }
+    .lt-card.on { cursor: default; }
+    .lt-card.disponible { animation: ltglow 1s infinite alternate; }
+    @keyframes ltglow { from { box-shadow: 0 0 3px var(--neon-electric); } to { box-shadow: 0 0 14px var(--neon-electric), 0 0 22px var(--neon-blue); } }
+
     @keyframes pulse { 0%, 100% { transform: scale(0.8); opacity: 0.4; } 50% { transform: scale(1.25); opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -424,14 +431,16 @@
       <article class="card">
         <div>
           <div class="card-top">
-            <span class="card-tag">08 // MINI JUEGO</span>
+            <span class="card-tag">08 // JUEGOS DE PREGUNTAS</span>
             <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="16" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>
           </div>
-          <h3>Reto Java: ¿Qué imprime?</h3>
-          <p>Lee el código, elige la respuesta correcta y no pierdas tus 3 vidas. Practica variables, ciclos y herencia.</p>
+          <h3>Juegos de preguntas</h3>
+          <p>Responde preguntas de programación mientras juegas: serpientes y escaleras, un quiz por temas y la lotería con datos curiosos.</p>
         </div>
         <div class="btn-group">
-          <button class="btn-manual" onclick="abrirJuego()">🎮 Jugar ahora</button>
+          <a href="https://sermserpientesy.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-manual">🐍 Serpientes y Escaleras (en línea) ↗</a>
+          <a href="https://juegoprobye.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-manual">❓ CodeQuiz: Reto de programación ↗</a>
+          <button class="btn-manual" onclick="abrirLot()">🎴 Lotería de Programación</button>
         </div>
       </article>
 
@@ -442,42 +451,20 @@
             <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
           </div>
           <h3>Actividades lúdicas</h3>
-          <p>Juegos para aprender jugando: serpientes y escaleras con preguntas, sopa de letras, lotería, números, colores y vocales. Incluye el manual PokeWiki.</p>
+          <p>Juegos para aprender jugando: sopa de letras, números, colores y vocales. Incluye el manual de la práctica PokeWiki.</p>
         </div>
         <div class="btn-group">
-          <a href="https://sermserpientesy.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-manual">🐍 Serpientes y Escaleras (en línea) ↗</a>
           <button class="btn-manual" onclick="abrirSopa()">🔤 Sopa de Letras</button>
           <button class="btn-manual" onclick="abrirAprende()">🧒 Aprende Jugando</button>
-          <button class="btn-manual" onclick="abrirLot()">🎴 Lotería de Programación</button>
           <a href="practicas/pokewiki.docx" download class="btn-manual">📘 Manual PokeWiki (descargar) ⬇</a>
         </div>
       </article>
     </div>
   </main>
 
-  <section id="screen-game" class="game-box hidden">
-    <h2>🎮 Reto Java</h2>
-    <p class="game-sub">Elige la respuesta correcta. Tienes 3 vidas.</p>
-    <div class="game-stats"><span id="g-lives">❤️❤️❤️</span><span id="g-progress"></span><span id="g-score">⭐ 0</span></div>
-    <div id="g-play">
-      <strong id="g-question"></strong>
-      <pre id="g-code" class="code-block"></pre>
-      <div id="g-options" class="options"></div>
-      <div id="g-msg" class="game-msg" aria-live="polite"></div>
-    </div>
-    <div id="g-end" class="hidden">
-      <h3 id="g-end-title" style="margin-bottom:8px"></h3>
-      <p id="g-end-text" class="game-sub"></p>
-    </div>
-    <div class="game-actions">
-      <button id="g-restart" class="btn-back hidden" onclick="iniciarJuego()">🔁 Jugar otra vez</button>
-      <button class="btn-back" onclick="cerrarJuego()">← Volver al catálogo</button>
-    </div>
-  </section>
-
   <section id="screen-sopa" class="game-box sopa-box hidden">
     <h2>🔤 Sopa de Letras</h2>
-    <p class="game-sub">Toca la primera y la última letra de una palabra, o arrastra el dedo/mouse en línea recta. Pueden estar al derecho, al revés, en vertical o en diagonal.</p>
+    <p class="game-sub">Toca la primera y la última letra de una palabra, o arrastra el dedo/mouse en línea recta. Pueden estar al derecho, al revés, en vertical o en diagonal. En dificultad Difícil tienes 5 minutos.</p>
     <div class="sp-controls">
       <select id="sp-level" aria-label="Dificultad" onchange="spMake()"><option value="easy">Fácil</option><option value="medium">Medio</option><option value="hard">Difícil</option></select>
       <select id="sp-topic" aria-label="Tema" onchange="spMake()"><option value="mix">Mezcladas</option><option value="basics">Conceptos básicos</option><option value="web">Desarrollo web</option><option value="code">Código y lógica</option><option value="devices">Tecnología</option></select>
@@ -513,18 +500,20 @@
 
   <section id="screen-lot" class="game-box sopa-box hidden">
     <h2>🎴 Lotería de Programación</h2>
-    <p class="game-sub">¡Juega contra el BOT! Saca una carta, márcala en tu tablero y completa las 16 primero.</p>
+    <p class="game-sub">¡Juega contra el BOT! Saca una carta, búscala en tu tablero y tócala antes de que se acaben los 15 segundos. Gana quien complete sus 8 cartas primero.</p>
     <div id="lt-cur" class="lt-cur">❀</div>
     <strong id="lt-name">¡Presiona comenzar!</strong>
     <div id="lt-dato" class="lt-dato"></div>
+    <strong>⏰ Tiempo para marcar tu carta</strong>
+    <div id="lt-timer" class="lt-timer">15 segundos</div>
     <div class="game-actions" style="margin-top:0">
       <button id="lt-start" class="btn-back" onclick="ltStart()">🎮 Comenzar partida</button>
       <button id="lt-draw" class="btn-back" onclick="ltDraw()" disabled>🎴 Sacar carta</button>
       <button class="btn-back" onclick="ltReset('¡Partida nueva! Que gane la mejor 💕')">🔄 Reiniciar</button>
     </div>
     <div class="lt-players">
-      <div class="lt-p"><h3>🎀 Tú</h3><p>Cartas marcadas: <span id="lt-pj">0</span>/16</p><div id="lt-tj" class="lt-board"></div></div>
-      <div class="lt-p"><h3>🤖 BOT</h3><p>Cartas marcadas: <span id="lt-pb">0</span>/16</p><div id="lt-tb" class="lt-board"></div></div>
+      <div class="lt-p"><h3>🎀 Tú</h3><p>Cartas marcadas: <span id="lt-pj">0</span>/8</p><div id="lt-tj" class="lt-board"></div></div>
+      <div class="lt-p"><h3>🤖 BOT</h3><p>Cartas marcadas: <span id="lt-pb">0</span>/8</p><div id="lt-tb" class="lt-board"></div></div>
     </div>
     <div id="lt-msg" class="game-msg" aria-live="polite" style="font-weight:700"></div>
     <div class="game-actions"><button class="btn-back" onclick="cerrarLot()">← Volver al catálogo</button></div>
@@ -549,8 +538,8 @@
       }, 1600);
     }
     function ocultarTodo() {
-      try { clearInterval(sp.tick); clearTimeout(lt.t); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
-      ['screen-catalog', 'screen-lock', 'screen-game', 'screen-sopa', 'screen-aprende', 'screen-lot'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      try { clearInterval(sp.tick); clearInterval(lt.t); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      ['screen-catalog', 'screen-lock', 'screen-sopa', 'screen-aprende', 'screen-lot'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
     function volverInicio() {
       ocultarTodo();
@@ -584,87 +573,6 @@
       }
     }
 
-    // ---- MINI JUEGO ----
-    const PREGUNTAS = [
-      { q: '¿Cuánto vale x al final?', code: 'int x = 5;\nx = x + 3;', o: ['53', '8', '5', 'Error'], a: 1, e: 'x + 3 suma los números: 5 + 3 = 8.' },
-      { q: '¿Cuántas veces se repite el ciclo?', code: 'for (int i = 0; i < 3; i++) {\n  ...\n}', o: ['2', '4', '3', 'Infinitas'], a: 2, e: 'i vale 0, 1 y 2. Cuando llega a 3 ya no se cumple i < 3.' },
-      { q: '¿Qué tipo de dato guarda "Hola"?', code: '___ saludo = "Hola";', o: ['String', 'int', 'boolean', 'double'], a: 0, e: 'String es el tipo para texto.' },
-      { q: '¿Qué resultado da?', code: 'System.out.println(10 % 3);', o: ['3', '0', '3.33', '1'], a: 3, e: '% es el residuo de la división: 10 entre 3 sobra 1.' },
-      { q: '¿Qué palabra clave crea una clase hija (herencia)?', code: 'class Perro ___ Animal { }', o: ['import', 'extends', 'static', 'return'], a: 1, e: 'extends indica que Perro hereda de Animal.' },
-      { q: '¿Qué resultado da?', code: 'boolean r = (5 > 3) && (2 > 4);\nSystem.out.println(r);', o: ['true', 'Error', 'null', 'false'], a: 3, e: '&& exige que ambas sean verdaderas, y 2 > 4 es falso.' }
-    ];
-    let jIdx = 0, jVidas = 3, jPuntos = 0, jBloqueado = false;
-
-    function abrirJuego() {
-      ocultarTodo();
-      document.getElementById('screen-game').classList.remove('hidden');
-      iniciarJuego();
-    }
-    function cerrarJuego() {
-      ocultarTodo();
-      document.getElementById('screen-catalog').classList.remove('hidden');
-    }
-    function iniciarJuego() {
-      jIdx = 0; jVidas = 3; jPuntos = 0; jBloqueado = false;
-      document.getElementById('g-play').classList.remove('hidden');
-      document.getElementById('g-end').classList.add('hidden');
-      document.getElementById('g-restart').classList.add('hidden');
-      mostrarPregunta();
-    }
-    function actualizarStats() {
-      document.getElementById('g-lives').textContent = jVidas > 0 ? '❤️'.repeat(jVidas) : '💔';
-      document.getElementById('g-score').textContent = '⭐ ' + jPuntos;
-      document.getElementById('g-progress').textContent = 'Pregunta ' + Math.min(jIdx + 1, PREGUNTAS.length) + '/' + PREGUNTAS.length;
-    }
-    function mostrarPregunta() {
-      const p = PREGUNTAS[jIdx];
-      jBloqueado = false;
-      actualizarStats();
-      document.getElementById('g-question').textContent = p.q;
-      document.getElementById('g-code').textContent = p.code;
-      document.getElementById('g-msg').textContent = '';
-      const cont = document.getElementById('g-options');
-      cont.innerHTML = '';
-      p.o.forEach((txt, i) => {
-        const b = document.createElement('button');
-        b.className = 'option';
-        b.textContent = txt;
-        b.onclick = () => responder(i, b);
-        cont.appendChild(b);
-      });
-    }
-    function responder(i, btn) {
-      if (jBloqueado) return;
-      jBloqueado = true;
-      const p = PREGUNTAS[jIdx];
-      const botones = document.querySelectorAll('#g-options .option');
-      botones.forEach(b => b.disabled = true);
-      botones[p.a].classList.add('ok');
-      const msg = document.getElementById('g-msg');
-      if (i === p.a) {
-        jPuntos += 10;
-        msg.textContent = '✅ ¡Correcto! ' + p.e;
-      } else {
-        jVidas--;
-        btn.classList.add('bad');
-        msg.textContent = '❌ Incorrecto. ' + p.e;
-      }
-      actualizarStats();
-      setTimeout(() => {
-        jIdx++;
-        if (jVidas <= 0 || jIdx >= PREGUNTAS.length) terminarJuego();
-        else mostrarPregunta();
-      }, 1800);
-    }
-    function terminarJuego() {
-      document.getElementById('g-play').classList.add('hidden');
-      document.getElementById('g-end').classList.remove('hidden');
-      document.getElementById('g-restart').classList.remove('hidden');
-      const gano = jVidas > 0;
-      document.getElementById('g-end-title').textContent = gano ? '🏆 ¡Completaste el reto!' : '💔 Te quedaste sin vidas';
-      document.getElementById('g-end-text').textContent = 'Puntaje: ' + jPuntos + ' de ' + (PREGUNTAS.length * 10) + '. ' + (gano ? '¡Buen trabajo!' : 'Repasa el material e inténtalo otra vez.');
-      document.getElementById('g-lives').textContent = gano ? '❤️'.repeat(jVidas) : '💔';
-    }
 
     // ---- SOPA DE LETRAS ----
     const SP_BANK = {
@@ -675,7 +583,7 @@
     };
     const SP_LV = { easy: { size: 10, count: 8 }, medium: { size: 13, count: 14 }, hard: { size: 16, count: 20 } };
     const SP_DIRS = [[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
-    const sp = { grid: [], placed: [], found: new Set(), sel: [], start: null, first: null, drag: false, moved: false, score: 0, secs: 0, tick: null, words: [] };
+    const sp = { grid: [], placed: [], found: new Set(), sel: [], start: null, first: null, drag: false, moved: false, score: 0, secs: 0, tick: null, words: [], over: false };
     const spShuffle = a => [...a].sort(() => Math.random() - 0.5);
 
     function abrirSopa() {
@@ -712,7 +620,7 @@
       }
       sp.words = sp.placed.map(p => p.word);
       for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!sp.grid[r][c]) sp.grid[r][c] = String.fromCharCode(65 + Math.floor(Math.random() * 26));
-      sp.found.clear(); sp.sel = []; sp.start = null; sp.first = null; sp.score = 0; sp.secs = 0;
+      sp.found.clear(); sp.sel = []; sp.start = null; sp.first = null; sp.score = 0; sp.secs = 0; sp.over = false;
       const board = document.getElementById('sp-board');
       board.style.setProperty('--n', size);
       board.innerHTML = '';
@@ -724,7 +632,12 @@
       spWords(); spStats();
       document.getElementById('sp-msg').textContent = '¡Lista la sopa! Busca las palabras de la derecha.';
       clearInterval(sp.tick);
-      sp.tick = setInterval(() => { sp.secs++; spStats(); }, 1000);
+      sp.tick = setInterval(() => {
+        if (sp.over) return;
+        sp.secs++;
+        if (document.getElementById('sp-level').value === 'hard' && sp.secs >= 300) { sp.secs = 300; spStats(); spTimeUp(); return; }
+        spStats();
+      }, 1000);
     }
     function spStats() {
       const m = String(Math.floor(sp.secs / 60)).padStart(2, '0'), s = String(sp.secs % 60).padStart(2, '0');
@@ -761,6 +674,7 @@
         sp.found.add(hit.word); sp.score += 10;
         msg.textContent = '¡Muy bien! Encontraste ' + hit.word + ' (+10 puntos)';
         if (sp.found.size === sp.words.length) {
+          sp.over = true;
           clearInterval(sp.tick);
           msg.textContent = '🏆 ¡Lo lograste! Terminaste en ' + document.getElementById('sp-time').textContent.replace('⏱ ', '') + ' con ' + sp.score + ' puntos.';
         }
@@ -769,14 +683,19 @@
       }
       sp.sel = []; sp.first = null; spWords(); spStats(); spPaint();
     }
+    function spTimeUp() {
+      sp.over = true; clearInterval(sp.tick); sp.sel = []; sp.first = null; spPaint();
+      document.getElementById('sp-msg').textContent = '⏰ ¡Tiempo agotado! Encontraste ' + sp.found.size + ' de ' + sp.words.length + ' palabras y conseguiste ' + sp.score + ' puntos.';
+    }
     function spHint() {
+      if (sp.over) return;
       const p = sp.placed.find(x => !sp.found.has(x.word));
       document.getElementById('sp-msg').textContent = p ? 'Pista: ' + p.word.length + ' letras. Empieza cerca de la fila ' + (p.cells[0][0] + 1) + ', columna ' + (p.cells[0][1] + 1) + '.' : '¡Ya encontraste todas!';
     }
     (function spEventos() {
       const board = document.getElementById('sp-board');
       board.addEventListener('pointerdown', e => {
-        const c = e.target.closest('.sp-cell'); if (!c) return;
+        const c = e.target.closest('.sp-cell'); if (!c || sp.over) return;
         e.preventDefault();
         if (c.releasePointerCapture) { try { c.releasePointerCapture(e.pointerId); } catch (x) {} }
         sp.drag = true; sp.moved = false; sp.start = [+c.dataset.r, +c.dataset.c];
@@ -900,35 +819,40 @@
 
     // ---- LOTERÍA DE PROGRAMACIÓN ----
     const LT = [
-      ['HTML','🌐','HTML significa HyperText Markup Language. Se utiliza para organizar el contenido de una página web, como títulos, párrafos, imágenes y enlaces.'],
-      ['CSS','🎨','CSS significa Cascading Style Sheets. Sirve para darle diseño a una página web: colores, tamaños, tipos de letra y distribución de los elementos.'],
-      ['JavaScript','💛','JavaScript permite agregar interactividad a las páginas web, por ejemplo botones, menús, juegos y mensajes que responden a lo que hace el usuario.'],
-      ['Python','🐍','Python es un lenguaje conocido por tener una sintaxis sencilla y fácil de leer. Se usa en automatización, análisis de datos, inteligencia artificial y desarrollo web.'],
-      ['Java','☕','Java es un lenguaje de programación orientado a objetos. Se utiliza en aplicaciones empresariales, programas de escritorio y desarrollo para Android.'],
-      ['PHP','🐘','PHP es un lenguaje que se ejecuta principalmente en el servidor. Se usa para crear páginas web dinámicas y trabajar con bases de datos.'],
-      ['C++','⚙️','C++ es un lenguaje de propósito general que permite trabajar cerca del hardware. Se utiliza en videojuegos, programas de alto rendimiento y sistemas.'],
-      ['SQL','🗄️','SQL significa Structured Query Language. Permite consultar, agregar, modificar y organizar información dentro de bases de datos relacionales.'],
-      ['Visual Studio Code','💻','Visual Studio Code es un editor de código. Ayuda a escribir y organizar programas, y ofrece herramientas como resaltado de sintaxis y extensiones.'],
-      ['Google Chrome','🌍','Google Chrome es un navegador web. Además de visitar páginas, incluye herramientas para desarrolladores que permiten revisar y depurar sitios web.'],
-      ['Etiqueta','🏷️','En HTML, una etiqueta indica qué tipo de elemento se está creando. Por ejemplo, <h1> se usa para un encabezado principal y <p> para un párrafo.'],
-      ['Variable','📦','Una variable es un espacio con nombre donde un programa guarda un dato. Su valor puede utilizarse y, en muchos lenguajes, cambiar durante la ejecución.'],
-      ['Función','🔧','Una función es un bloque de código que realiza una tarea. Puede reutilizarse llamándola por su nombre y, en algunos casos, recibir datos y devolver un resultado.'],
-      ['Algoritmo','🧩','Un algoritmo es una serie ordenada de pasos para resolver un problema o completar una tarea. No tiene que estar escrito necesariamente en un lenguaje de programación.'],
-      ['Base de datos','📊','Una base de datos permite almacenar y organizar información para consultarla y actualizarla. Por ejemplo, puede guardar usuarios, productos o calificaciones.'],
-      ['Código','⌨️','El código fuente es el conjunto de instrucciones que escribe una persona para indicarle a una computadora qué tareas debe realizar.']
+      ['HTML','🌐','HTML significa HyperText Markup Language. Se utiliza para organizar el contenido de una página web.'],
+      ['CSS','🎨','CSS sirve para darle diseño a una página web: colores, tamaños, tipos de letra y distribución.'],
+      ['JavaScript','💛','JavaScript permite agregar interactividad a las páginas web, como botones, menús y juegos.'],
+      ['Python','🐍','Python es un lenguaje conocido por tener una sintaxis sencilla. Se usa en inteligencia artificial y análisis de datos.'],
+      ['Java','☕','Java es un lenguaje de programación orientado a objetos. Se utiliza en aplicaciones y desarrollo para Android.'],
+      ['PHP','🐘','PHP es un lenguaje que se ejecuta principalmente en el servidor y sirve para crear páginas web dinámicas.'],
+      ['C++','⚙️','C++ es un lenguaje de programación utilizado en videojuegos y programas de alto rendimiento.'],
+      ['SQL','🗄️','SQL permite consultar, agregar y modificar información dentro de bases de datos.'],
+      ['Visual Studio Code','💻','Visual Studio Code es un editor de código que ayuda a escribir y organizar programas.'],
+      ['Google Chrome','🌍','Google Chrome es un navegador web que también incluye herramientas para desarrolladores.'],
+      ['Etiqueta','🏷️','En HTML, una etiqueta indica qué tipo de elemento se está creando. Por ejemplo, h1 se usa para encabezados.'],
+      ['Variable','📦','Una variable es un espacio con nombre donde un programa guarda un dato.'],
+      ['Función','🔧','Una función es un bloque de código que realiza una tarea y puede reutilizarse.'],
+      ['Algoritmo','🧩','Un algoritmo es una serie ordenada de pasos para resolver un problema.'],
+      ['Base de datos','📊','Una base de datos permite almacenar y organizar información para consultarla y actualizarla.'],
+      ['Código','⌨️','El código fuente es el conjunto de instrucciones que una persona escribe para indicarle a una computadora qué hacer.']
     ];
-    const lt = { tj: [], tb: [], sal: [], mj: [], mb: [], on: false, bot: false, t: null };
-    const ltMix = () => [...LT].sort(() => Math.random() - 0.5);
-
+    const LT_N = 8;
+    const lt = { tj: [], tb: [], mazo: [], sal: [], mj: [], mb: [], on: false, wait: false, left: 15, t: null };
+    function ltShuffle(a) {
+      const m = [...a];
+      for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
+      return m;
+    }
     function abrirLot() { ocultarTodo(); G('screen-lot').classList.remove('hidden'); ltReset('¡Prepárate para jugar! 💗'); }
     function cerrarLot() { ocultarTodo(); G('screen-catalog').classList.remove('hidden'); }
     function ltReset(msg) {
-      clearTimeout(lt.t);
-      lt.on = false; lt.bot = false; lt.sal = []; lt.mj = []; lt.mb = [];
-      lt.tj = ltMix(); lt.tb = ltMix();
+      clearInterval(lt.t);
+      lt.on = false; lt.wait = false; lt.sal = []; lt.mazo = []; lt.mj = []; lt.mb = [];
+      lt.tj = ltShuffle(LT).slice(0, LT_N); lt.tb = ltShuffle(LT).slice(0, LT_N);
       G('lt-pj').textContent = '0'; G('lt-pb').textContent = '0';
       G('lt-cur').textContent = '❀'; G('lt-name').textContent = '¡Presiona comenzar!';
-      G('lt-dato').textContent = '💡 Aquí aparecerá un dato curioso de cada carta cuando la saques.';
+      G('lt-dato').textContent = '💡 Aquí aparecerá un dato curioso de cada carta.';
+      G('lt-timer').textContent = '15 segundos'; G('lt-timer').classList.remove('low');
       G('lt-msg').textContent = msg || '';
       G('lt-start').disabled = false; G('lt-draw').disabled = true;
       ['tj', 'tb'].forEach(k => {
@@ -943,53 +867,62 @@
     }
     function ltStart() {
       if (lt.on) return;
-      ltReset('¡La partida ha comenzado! Mucha suerte 💕');
-      lt.on = true; G('lt-start').disabled = true; G('lt-draw').disabled = false;
+      ltReset('¡Comenzó la partida! Presiona sacar carta 💗');
+      lt.mazo = ltShuffle(LT); lt.on = true;
+      G('lt-start').disabled = true; G('lt-draw').disabled = false;
     }
-    function ltStop() { clearTimeout(lt.t); G('lt-draw').disabled = true; G('lt-start').disabled = false; }
-    function ltCheck() {
-      if (!lt.on) return;
-      if (lt.mj.length === 16) { lt.on = false; G('lt-msg').textContent = '🎉 ¡LOTERÍA! ¡GANASTE! Eres una experta 💗'; ltStop(); }
-      else if (lt.mb.length === 16) { lt.on = false; G('lt-msg').textContent = '🤖 ¡El BOT ganó! Inténtalo otra vez 💻'; ltStop(); }
-    }
+    function ltStop() { clearInterval(lt.t); G('lt-draw').disabled = true; G('lt-start').disabled = false; }
     function ltEnd() {
       lt.on = false; ltStop();
       G('lt-msg').textContent = '¡Se acabaron las cartas! 🤖 Tú: ' + lt.mj.length + ' | BOT: ' + lt.mb.length;
     }
-    function ltMarkP(i, el) {
-      if (!lt.on) return;
-      const c = lt.tj[i];
-      if (!lt.sal.some(s => s[0] === c[0]) || lt.mj.includes(c[0])) return;
-      lt.mj.push(c[0]); el.classList.add('on'); G('lt-pj').textContent = lt.mj.length; ltCheck();
-    }
-    function ltBot(c) {
-      if (!lt.on) return;
-      const i = lt.tb.findIndex(x => x[0] === c[0]);
-      if (i !== -1 && !lt.mb.includes(c[0])) {
-        lt.mb.push(c[0]); G('lt-tb').children[i].classList.add('on'); G('lt-pb').textContent = lt.mb.length;
-      }
-      ltCheck();
+    function ltTimerShow() {
+      const t = G('lt-timer'); t.textContent = lt.left + ' segundos'; t.classList.toggle('low', lt.left <= 5);
     }
     function ltDraw() {
-      if (!lt.on || lt.bot) return;
-      G('lt-draw').disabled = true;
-      if (lt.sal.length === LT.length) { ltEnd(); return; }
-      const free = LT.filter(c => !lt.sal.some(s => s[0] === c[0]));
-      const c = free[Math.floor(Math.random() * free.length)];
-      lt.sal.push(c);
+      if (!lt.on || lt.wait) return;
+      if (!lt.mazo.length) { ltEnd(); return; }
+      const c = lt.mazo.shift(); lt.sal.push(c);
       G('lt-cur').textContent = c[1]; G('lt-name').textContent = c[0];
       G('lt-dato').textContent = '💡 ¿Sabías que...? ' + c[2];
-      G('lt-msg').textContent = '¡Salió ' + c[0] + '! Busca tu carta 🎀';
-      const i = lt.tj.findIndex(x => x[0] === c[0]);
-      if (i !== -1) ltMarkP(i, G('lt-tj').children[i]);
-      if (!lt.on) return;
-      lt.bot = true; G('lt-msg').textContent = '🤖 El BOT está buscando su carta...';
-      lt.t = setTimeout(() => {
-        ltBot(c); lt.bot = false;
-        if (!lt.on) return;
-        if (lt.sal.length === LT.length) ltEnd();
-        else { G('lt-msg').textContent = '¡Tu turno! Presiona sacar carta 💗'; G('lt-draw').disabled = false; }
+      G('lt-msg').textContent = '¡Salió ' + c[0] + '! ¡Búscala en tu tablero! 🎀';
+      G('lt-draw').disabled = true;
+      const ib = lt.tb.findIndex(x => x[0] === c[0]);
+      if (ib !== -1 && !lt.mb.includes(c[0])) {
+        lt.mb.push(c[0]); G('lt-tb').children[ib].classList.add('on'); G('lt-pb').textContent = lt.mb.length;
+      }
+      const ij = lt.tj.findIndex(x => x[0] === c[0]);
+      if (ij === -1) {
+        G('lt-msg').textContent = 'Salió ' + c[0] + ', pero no está en tu tablero. ¡Espera el siguiente turno! 💗';
+        ltEndTurn(); return;
+      }
+      lt.wait = true; G('lt-tj').children[ij].classList.add('disponible');
+      lt.left = 15; ltTimerShow();
+      clearInterval(lt.t);
+      lt.t = setInterval(() => {
+        lt.left--; ltTimerShow();
+        if (lt.left <= 0) { clearInterval(lt.t); G('lt-msg').textContent = '⏰ ¡Se acabó el tiempo! No marcaste la carta.'; ltEndTurn(); }
       }, 1000);
+    }
+    function ltMarkP(i, el) {
+      if (!lt.on || !lt.wait) return;
+      const c = lt.tj[i], last = lt.sal[lt.sal.length - 1];
+      if (c[0] !== last[0]) { G('lt-msg').textContent = '¡Esa no es la carta que salió! Busca ' + last[0] + ' 💗'; return; }
+      if (lt.mj.includes(c[0])) return;
+      lt.mj.push(c[0]); el.classList.remove('disponible'); el.classList.add('on');
+      G('lt-pj').textContent = lt.mj.length;
+      G('lt-msg').textContent = '¡Muy bien! Marcaste ' + c[0] + ' 🎉';
+      ltEndTurn();
+    }
+    function ltEndTurn() {
+      clearInterval(lt.t); lt.wait = false;
+      document.querySelectorAll('#lt-tj .disponible').forEach(e => e.classList.remove('disponible'));
+      if (lt.mj.length === LT_N) { lt.on = false; G('lt-msg').textContent = '🎉 ¡LOTERÍA! ¡GANASTE! Eres una experta 💗'; ltStop(); return; }
+      if (lt.mb.length === LT_N) { lt.on = false; G('lt-msg').textContent = '🤖 ¡LOTERÍA! ¡El BOT ganó! Inténtalo otra vez 💻'; ltStop(); return; }
+      G('lt-timer').textContent = 'Turno terminado'; G('lt-timer').classList.remove('low');
+      if (!lt.mazo.length) { ltEnd(); return; }
+      G('lt-msg').textContent += ' ¡Presiona sacar carta para continuar! 💕';
+      G('lt-draw').disabled = false;
     }
 
     // Contador de visitas: prueba dos servicios gratuitos y, si ambos fallan, cuenta solo en este dispositivo.
