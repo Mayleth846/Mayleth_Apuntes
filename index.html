@@ -297,7 +297,7 @@
     /* Menú desplegable de juegos */
     .dd-menu { display: none; flex-direction: column; gap: 8px; padding: 10px; border: 1.5px dashed var(--border-white); border-radius: 10px; }
     .dd-menu.open { display: flex; }
-    .game-frame { width: 100%; height: 75vh; border: 1.5px solid var(--border-white); border-radius: 12px; background: #fff; margin: 12px 0; }
+    .game-frame { width: 100%; height: 80vh; min-height: 520px; border: 1.5px solid var(--border-white); border-radius: 12px; background: #fff; margin: 12px 0; }
 
     @keyframes pulse { 0%, 100% { transform: scale(0.8); opacity: 0.4; } 50% { transform: scale(1.25); opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -436,50 +436,24 @@
       <article class="card">
         <div>
           <div class="card-top">
-            <span class="card-tag">08 // JUEGOS DE PREGUNTAS</span>
+            <span class="card-tag">08 // JUEGOS</span>
             <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="16" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>
           </div>
-          <h3>Juegos de preguntas</h3>
-          <p>Responde preguntas de programación mientras juegas: serpientes y escaleras, un quiz por temas y la lotería con datos curiosos.</p>
-        </div>
-        <div class="btn-group">
-          <a href="https://sermserpientesy.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-manual">🐍 Serpientes y Escaleras (en línea) ↗</a>
-          <a href="https://grand-tanuki-300de4.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-manual">❓ CodeQuiz: Reto de programación ↗</a>
-          <button class="btn-manual" onclick="abrirLot()">🎴 Lotería de Programación</button>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="card-tag">09 // ACTIVIDADES LÚDICAS</span>
-            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-          </div>
-          <h3>Actividades lúdicas</h3>
-          <p>Juegos para aprender jugando: sopa de letras, números, colores y vocales. Incluye el manual de la práctica PokeWiki.</p>
-        </div>
-        <div class="btn-group">
-          <button class="btn-manual" onclick="abrirSopa()">🔤 Sopa de Letras</button>
-          <button class="btn-manual" onclick="abrirAprende()">🧒 Aprende Jugando</button>
-          <a href="practicas/pokewiki.docx" download class="btn-manual">📘 Manual PokeWiki (descargar) ⬇</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="card-tag">10 // JUEGOS HTML</span>
-            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="16" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>
-          </div>
-          <h3>Más juegos</h3>
-          <p>Elige un juego del menú desplegable: adivinanzas de HTML y crucigrama de programación.</p>
+          <h3>Juegos de programación</h3>
+          <p>Todos los juegos en un solo lugar: serpientes y escaleras, quiz, lotería, sopa de letras, aprende jugando, adivinanzas HTML y crucigrama.</p>
         </div>
         <div class="btn-group">
           <button id="dd-btn" class="btn-manual" onclick="toggleMenuJuegos()" aria-expanded="false" aria-controls="dd-juegos">🎮 Elegir un juego <span id="dd-arrow">&nbsp;▾</span></button>
           <div id="dd-juegos" class="dd-menu">
+            <a href="https://sermserpientesy.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-manual">🐍 Serpientes y Escaleras (en línea) ↗</a>
+            <a href="https://grand-tanuki-300de4.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-manual">❓ CodeQuiz: Reto de programación ↗</a>
+            <button class="btn-manual" onclick="abrirLot()">🎴 Lotería de Programación</button>
+            <button class="btn-manual" onclick="abrirSopa()">🔤 Sopa de Letras</button>
+            <button class="btn-manual" onclick="abrirAprende()">🧒 Aprende Jugando</button>
             <button class="btn-manual" onclick="abrirJuegoExtra('screen-adivinanzas')">🧩 Adivinanzas HTML</button>
             <button class="btn-manual" onclick="abrirJuegoExtra('screen-crucigrama')">✏️ Crucigrama de Programación</button>
           </div>
+          <a href="practicas/pokewiki.docx" download class="btn-manual">📘 Manual PokeWiki (descargar) ⬇</a>
         </div>
       </article>
     </div>
@@ -542,18 +516,522 @@
     <div class="game-actions"><button class="btn-back" onclick="cerrarLot()">← Volver al catálogo</button></div>
   </section>
 
-  <!-- JUEGOS DEL MENÚ DESPLEGABLE (archivos adivinanzas.html y crucigrama.html en la misma carpeta) -->
+  <!-- JUEGOS DEL MENÚ DESPLEGABLE (incluidos dentro de este mismo archivo) -->
   <section id="screen-adivinanzas" class="game-box sopa-box hidden">
     <h2>🧩 Adivinanzas HTML</h2>
-    <iframe class="game-frame" src="adivinanzas.html" title="Adivinanzas HTML"></iframe>
+    <iframe id="frame-adivinanzas" class="game-frame" title="Adivinanzas HTML"></iframe>
     <div class="game-actions"><button class="btn-back" onclick="cerrarJuegoExtra()">← Volver al catálogo</button></div>
   </section>
 
   <section id="screen-crucigrama" class="game-box sopa-box hidden">
     <h2>✏️ Crucigrama de Programación</h2>
-    <iframe class="game-frame" src="crucigrama.html" title="Crucigrama"></iframe>
+    <iframe id="frame-crucigrama" class="game-frame" title="Crucigrama"></iframe>
     <div class="game-actions"><button class="btn-back" onclick="cerrarJuegoExtra()">← Volver al catálogo</button></div>
   </section>
+
+  <template id="tpl-adivinanzas">
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); margin: 0; padding: 20px; color: #2d2d2d; }
+.container { max-width: 800px; margin: auto; }
+header { text-align: center; border: 3px solid #ffffff; padding: 25px; margin-bottom: 20px; background: linear-gradient(135deg, #ff6b6b, #feca57); color: #ffffff; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+header h1 { margin: 0; font-size: 32px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+header p { margin: 5px 0 0; font-weight: bold; }
+.puntos { text-align: center; border: 3px solid #ffffff; padding: 12px; font-size: 20px; font-weight: bold; margin-bottom: 20px; background: #ffffff; color: #e84393; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.juego { background: #ffffff; border: 3px solid #6c5ce7; padding: 22px; margin-bottom: 20px; border-radius: 15px; box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+.juego h2 { margin-top: 0; color: #6c5ce7; }
+.pista { border: 2px solid #feca57; padding: 12px; font-size: 17px; margin: 10px 0; background: #fff9db; color: #2d2d2d; border-radius: 10px; }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+button { padding: 12px; font-size: 16px; font-weight: bold; border: 2px solid #6c5ce7; border-radius: 10px; cursor: pointer; background: #a29bfe; color: #ffffff; transition: 0.2s; }
+button:hover { background: #6c5ce7; transform: scale(1.03); }
+.btn-opcion.correcta { background: #00b894; border: 3px solid #00b894; text-decoration: underline; color: #ffffff; }
+.btn-opcion.incorrecta { background: #d63031; border: 2px dashed #d63031; opacity: .8; color: #ffffff; }
+.btn-accion { display: block; margin: 15px auto 0; padding: 12px 25px; background: #e84393; color: #ffffff; border: 2px solid #e84393; border-radius: 10px; }
+.btn-accion:hover { background: #fd79a8; border-color: #fd79a8; }
+.btn-letra { width: 40px; height: 40px; padding: 0; font-size: 18px; background: #fdcb6e; color: #2d2d2d; border: 2px solid #fdcb6e; }
+.btn-letra:hover { background: #e17055; color: #ffffff; }
+.btn-letra:disabled { opacity: .4; background: #dfe6e9; color: #636e72; }
+#palabra-ahorcado { font-size: 32px; letter-spacing: 10px; text-align: center; margin: 15px 0; font-weight: bold; color: #6c5ce7; }
+#letras { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+#mensaje { text-align: center; font-weight: bold; font-size: 18px; min-height: 25px; margin-top: 10px; color: #00b894; }
+#mensaje1, #mensaje2 { text-align: center; font-weight: bold; font-size: 18px; min-height: 25px; margin-top: 10px; color: #e84393; }
+.vidas { text-align: center; font-size: 20px; color: #e17055; font-weight: bold; }
+footer { text-align: center; font-size: 14px; border-top: 2px solid #ffffff; padding-top: 10px; color: #ffffff; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.4); }
+@media (max-width: 500px) { .opciones { grid-template-columns: 1fr; } }
+</style>
+<div class="container">
+  <header>
+    <h1>Juegos de Adivinanzas HTML</h1>
+    <p>Segunda edición - Adivinanzas nuevas</p>
+  </header>
+  <div class="puntos">PUNTOS TOTALES: <span id="puntos">0</span></div>
+  <div class="juego">
+    <h2>Juego 1: Adivina la Etiqueta</h2>
+    <p>Lee la adivinanza y elige la etiqueta correcta:</p>
+    <div class="pista" id="pista-etiqueta">Cargando...</div>
+    <div class="opciones" id="opciones-etiqueta"></div>
+    <div id="mensaje1"></div>
+    <button class="btn-accion" onclick="nuevaEtiqueta()">Siguiente adivinanza</button>
+  </div>
+  <div class="juego">
+    <h2>Juego 2: ¿Verdadero o Falso?</h2>
+    <div class="pista" id="pregunta-vf">Cargando...</div>
+    <div class="opciones">
+      <button onclick="responderVF(true)">VERDADERO</button>
+      <button onclick="responderVF(false)">FALSO</button>
+    </div>
+    <div id="mensaje2"></div>
+    <button class="btn-accion" onclick="nuevaVF()">Siguiente pregunta</button>
+  </div>
+  <div class="juego">
+    <h2>Juego 3: Ahorcado HTML</h2>
+    <p class="vidas" id="vidas">Intentos: 6</p>
+    <div class="pista" id="pista-ahorcado">Pista...</div>
+    <div id="palabra-ahorcado">_ _ _ _</div>
+    <div id="letras"></div>
+    <div id="mensaje"></div>
+    <button class="btn-accion" onclick="nuevoAhorcado()">Nueva palabra</button>
+  </div>
+  <footer>Hecho para aprender HTML jugando - Edición 2</footer>
+</div>
+<script>
+  let puntos = 0;
+  function sumarPuntos(n) {
+    puntos += n;
+    document.getElementById("puntos").textContent = puntos;
+  }
+  const etiquetas = [
+    { pista: "Soy chiquita y salto de línea, no necesito que me cierren. ¿Quién soy?", respuesta: "<br>", opciones: ["<br>", "<p>", "<div>", "<span>"] },
+    { pista: "Soy la que pone el pie de página, al final de todo me vas a encontrar.", respuesta: "<footer>", opciones: ["<header>", "<footer>", "<main>", "<nav>"] },
+    { pista: "Soy la lista ordenada, con números voy contando uno por uno.", respuesta: "<ol>", opciones: ["<ul>", "<ol>", "<li>", "<dl>"] },
+    { pista: "Me usan para poner un video en la página. Tengo controles de play y pausa.", respuesta: "<video>", opciones: ["<img>", "<audio>", "<video>", "<iframe>"] },
+    { pista: "Soy la cabecera, arriba de la página siempre estoy, con el logo y el menú.", respuesta: "<header>", opciones: ["<footer>", "<section>", "<header>", "<body>"] },
+    { pista: "Soy la que hace que el texto se vea inclinado, como si estuviera en cursiva.", respuesta: "<i>", opciones: ["<b>", "<u>", "<i>", "<mark>"] },
+    { pista: "Soy el menú de navegación, conmigo encuentras las secciones de la página.", respuesta: "<nav>", opciones: ["<nav>", "<aside>", "<article>", "<div>"] },
+    { pista: "Soy la que crea una línea horizontal para separar el contenido.", respuesta: "<hr>", opciones: ["<br>", "<hr>", "<line>", "<p>"] },
+    { pista: "Soy la que encierra cada punto de una lista, sin mí la lista no funciona.", respuesta: "<li>", opciones: ["<ul>", "<li>", "<ol>", "<item>"] },
+    { pista: "Soy la que muestra el contenido más importante de la página, en medio estoy.", respuesta: "<main>", opciones: ["<main>", "<head>", "<aside>", "<footer>"] },
+    { pista: "Soy la que subraya el texto, debajo de mí pasa una línea.", respuesta: "<u>", opciones: ["<b>", "<u>", "<i>", "<s>"] },
+    { pista: "Soy la que pone sonido o música en la página.", respuesta: "<audio>", opciones: ["<audio>", "<video>", "<sound>", "<music>"] },
+  ];
+  let indiceEtiqueta = 0;
+  function nuevaEtiqueta() {
+    indiceEtiqueta = Math.floor(Math.random() * etiquetas.length);
+    const juego = etiquetas[indiceEtiqueta];
+    document.getElementById("pista-etiqueta").textContent = "Adivinanza: " + juego.pista;
+    document.getElementById("mensaje1").textContent = "";
+    const cont = document.getElementById("opciones-etiqueta");
+    cont.innerHTML = "";
+    const mezcladas = [...juego.opciones].sort(() => Math.random() - 0.5);
+    mezcladas.forEach(op => {
+      const btn = document.createElement("button");
+      btn.className = "btn-opcion";
+      btn.textContent = op;
+      btn.onclick = () => {
+        if (op === juego.respuesta) {
+          btn.classList.add("correcta");
+          document.getElementById("mensaje1").textContent = "¡Correcto! +10 puntos";
+          sumarPuntos(10);
+        } else {
+          btn.classList.add("incorrecta");
+          document.getElementById("mensaje1").textContent = "No era esa. La correcta era " + juego.respuesta;
+        }
+        cont.querySelectorAll("button").forEach(b => b.disabled = true);
+      };
+      cont.appendChild(btn);
+    });
+  }
+  const preguntasVF = [
+    { q: "La etiqueta <h1> es más grande que la etiqueta <h6>.", r: true, exp: "Correcto. h1 es el título más grande y h6 el más pequeño." },
+    { q: "Para poner un comentario en HTML se usa <!-- esto es un comentario -->.", r: true, exp: "Correcto. Eso es un comentario, el navegador no lo muestra." },
+    { q: "El atributo alt en una imagen sirve para poner el texto que aparece si la imagen no carga.", r: true, exp: "Correcto. alt = texto alternativo." },
+    { q: "La etiqueta <html> es la primera y encierra todo el documento.", r: true, exp: "Correcto. Todo va dentro de <html>." },
+    { q: "Con la etiqueta <div> se crea un enlace.", r: false, exp: "Falso. <div> es un contenedor. El enlace se crea con <a>." },
+    { q: "La etiqueta <strong> hace que el texto se vea en negritas y le da importancia.", r: true, exp: "Correcto. Es como <b> pero con importancia." },
+    { q: "Un documento HTML puede funcionar sin la etiqueta <body>.", r: false, exp: "Falso. <body> es donde va todo lo que se ve." },
+    { q: "El atributo href se usa en la etiqueta <img> para poner la imagen.", r: false, exp: "Falso. En <img> se usa src. href se usa en <a>." },
+    { q: "La etiqueta <table> sirve para crear tablas con filas <tr> y celdas <td>.", r: true, exp: "Correcto. tr = fila, td = celda." },
+    { q: "HTML fue creado en 1991 por Tim Berners-Lee.", r: true, exp: "Correcto. Él es el creador de la World Wide Web." },
+    { q: "La etiqueta <button> sirve para crear un botón en el que se puede hacer clic.", r: true, exp: "Correcto." },
+    { q: "Con <ol> se crea una lista con viñetas, no con números.", r: false, exp: "Falso. <ol> es lista ordenada con números. La de viñetas es <ul>." },
+  ];
+  let indiceVF = 0, vfRespondida = false;
+  function nuevaVF() {
+    vfRespondida = false;
+    indiceVF = Math.floor(Math.random() * preguntasVF.length);
+    document.getElementById("pregunta-vf").textContent = "Pregunta: " + preguntasVF[indiceVF].q;
+    document.getElementById("mensaje2").textContent = "";
+  }
+  function responderVF(respuestaUsuario) {
+    if (vfRespondida) return;
+    vfRespondida = true;
+    const juego = preguntasVF[indiceVF];
+    if (respuestaUsuario === juego.r) {
+      document.getElementById("mensaje2").textContent = "¡Correcto! +10 puntos. " + juego.exp;
+      sumarPuntos(10);
+    } else {
+      document.getElementById("mensaje2").textContent = "Incorrecto. " + juego.exp;
+    }
+  }
+  const palabras = [
+    { palabra: "COMENTARIO", pista: "El navegador no lo muestra, sirve para dejar notas en el código." },
+    { palabra: "CABECERA", pista: "En inglés es <header>, va arriba de la página." },
+    { palabra: "PIEDEPAGINA", pista: "En inglés es <footer>, va al final de la página." },
+    { palabra: "LISTA", pista: "Puede ser ordenada <ol> o con viñetas <ul>." },
+    { palabra: "BOTON", pista: "Se crea con <button> y se puede hacer clic en él." },
+    { palabra: "VIDEO", pista: "Se pone con <video> y tiene play y pausa." },
+    { palabra: "AUDIO", pista: "Se pone con <audio> y sirve para poner música." },
+    { palabra: "TITULO", pista: "Se pone con <h1> hasta <h6>." },
+    { palabra: "PARRAFO", pista: "Se escribe con <p>." },
+    { palabra: "HIPERVINCULO", pista: "Otro nombre para enlace, se crea con <a>." },
+    { palabra: "DOCUMENTO", pista: "Toda página web es un documento HTML." },
+    { palabra: "CODIGO", pista: "Lo que escribes para crear la página web." },
+  ];
+  let palabraActual, letrasAdivinadas, vidas, fin = false;
+  function nuevoAhorcado() {
+    const elegida = palabras[Math.floor(Math.random() * palabras.length)];
+    palabraActual = elegida.palabra;
+    document.getElementById("pista-ahorcado").textContent = "Pista: " + elegida.pista;
+    letrasAdivinadas = [];
+    vidas = 6;
+    fin = false;
+    document.getElementById("vidas").textContent = "Intentos restantes: " + vidas;
+    document.getElementById("mensaje").textContent = "";
+    mostrarPalabra();
+    const cont = document.getElementById("letras");
+    cont.innerHTML = "";
+    "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("").forEach(letra => {
+      const btn = document.createElement("button");
+      btn.className = "btn-letra";
+      btn.textContent = letra;
+      btn.onclick = () => adivinarLetra(letra, btn);
+      cont.appendChild(btn);
+    });
+  }
+  function mostrarPalabra() {
+    document.getElementById("palabra-ahorcado").textContent =
+      palabraActual.split("").map(l => letrasAdivinadas.includes(l) ? l : "_").join(" ");
+  }
+  function adivinarLetra(letra, btn) {
+    if (fin) return;
+    btn.disabled = true;
+    if (palabraActual.includes(letra)) {
+      letrasAdivinadas.push(letra);
+      mostrarPalabra();
+      if (palabraActual.split("").every(l => letrasAdivinadas.includes(l))) {
+        document.getElementById("mensaje").textContent = "¡Ganaste! +20 puntos";
+        fin = true;
+        sumarPuntos(20);
+      }
+    } else {
+      vidas--;
+      document.getElementById("vidas").textContent = "Intentos restantes: " + vidas;
+      if (vidas === 0) {
+        fin = true;
+        document.getElementById("mensaje").textContent = "Perdiste. La palabra era: " + palabraActual;
+        document.getElementById("palabra-ahorcado").textContent = palabraActual.split("").join(" ");
+      }
+    }
+  }
+  nuevaEtiqueta();
+  nuevaVF();
+  nuevoAhorcado();
+</script>
+</template>
+
+  <template id="tpl-crucigrama">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f7f8;color:#222;font-family:Arial,Helvetica,sans-serif;padding:25px}
+.container{max-width:1200px;margin:auto}
+header{text-align:center;margin-bottom:25px}
+header h1{font-size:34px;color:#111}
+.panel{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #0001;margin-bottom:20px}
+.game{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.grid-container{overflow:auto;max-width:100%;padding:10px}
+.grid{display:grid;gap:1px}
+.cell{position:relative;width:32px;height:32px;background:white;border:1px solid #555;cursor:pointer;text-align:center}
+.cell .letter{display:block;width:100%;height:100%;font-weight:bold;font-size:18px;padding-top:5px}
+.cell:focus{background:#d9fbe8}
+.cell.selected{background:#d9fbe8}
+.cell.correct{background:#9be7b2}
+.cell.wrong{background:#ffb4b4}
+.number{position:absolute;top:1px;left:2px;font-size:9px;pointer-events:none;color:#333;z-index:2}
+.word-entry{max-width:500px;margin:0 auto 25px;text-align:center}
+.word-entry label{display:block;font-weight:bold;margin-bottom:10px;color:#16804a}
+.word-entry input{width:100%;padding:13px;border:2px solid #16804a;border-radius:8px;font-size:18px;text-align:center;text-transform:uppercase;outline:none}
+.word-entry input:focus{box-shadow:0 0 5px #16804a}
+.clues{flex:1;min-width:280px;max-width:480px}
+.clues h2{margin:15px 0;color:#16804a;border-bottom:2px solid #16804a;padding-bottom:8px}
+.clue{margin:12px 0;padding:12px;background:#f3f5f6;border-radius:8px;line-height:1.6;border-left:4px solid #16804a}
+.clue b{color:#16804a}
+.buttons{text-align:center;margin-top:20px}
+button{border:none;padding:13px 22px;border-radius:8px;margin:5px;background:#16804a;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#0d6035}
+.secondary{background:#333}
+.secondary:hover{background:#111}
+#result{text-align:center;margin-top:20px;font-size:20px;font-weight:bold}
+.instructions{text-align:center;color:#666;margin-top:15px}
+footer{text-align:center;color:#777;padding:20px}
+@media(max-width:600px){
+body{padding:10px}
+header h1{font-size:26px}
+.panel{padding:12px}
+.cell{width:28px;height:28px}
+.cell .letter{font-size:14px}
+}
+</style>
+<div class="container">
+<header>
+<h1>Crucigrama</h1>
+</header>
+<div class="panel">
+<div class="word-entry">
+<label id="wordLabel">Selecciona una palabra en el crucigrama</label>
+<input type="text" id="wordInput" placeholder="Escribe la palabra completa" autocomplete="off" spellcheck="false">
+</div>
+<div class="game">
+<div class="grid-container">
+<div class="grid" id="grid"></div>
+</div>
+<div class="clues">
+<h2>Horizontales</h2>
+<div class="clue"><b>1.</b> Persona que escribe código para crear programas.</div>
+<div class="clue"><b>3.</b> Lenguaje que permite agregar interactividad a una página web.</div>
+<div class="clue"><b>5.</b> Conjunto de instrucciones que realiza una computadora.</div>
+<div class="clue"><b>6.</b> Lenguaje de programación que tiene el nombre de una serpiente.</div>
+<div class="clue"><b>7.</b> Símbolos o palabras que forman las instrucciones de un programa.</div>
+<div class="clue"><b>10.</b> Dato que puede cambiar de valor durante un programa.</div>
+<div class="clue"><b>11.</b> Nombre que se le da a un error en un programa.</div>
+<div class="clue"><b>12.</b> Programa que se utiliza para escribir código.</div>
+<h2>Verticales</h2>
+<div class="clue"><b>2.</b> Dispositivo electrónico que ejecuta programas.</div>
+<div class="clue"><b>4.</b> Conjunto de pasos para resolver un problema.</div>
+<div class="clue"><b>8.</b> Lenguaje que se utiliza para crear páginas web junto con CSS y JavaScript.</div>
+<div class="clue"><b>9.</b> Lenguaje utilizado para dar estilo a una página web.</div>
+<div class="clue"><b>13.</b> Instrucción utilizada para mostrar un mensaje en pantalla.</div>
+<div class="clue"><b>14.</b> Lugar donde se guarda información de una computadora.</div>
+</div>
+</div>
+<p class="instructions">Haz clic en un cuadro de la palabra que quieras contestar y escribe la palabra completa en el campo superior. Si una casilla pertenece a dos palabras, haz clic otra vez para cambiar de dirección.</p>
+<div class="buttons">
+<button onclick="checkGame()">✔ Comprobar crucigrama</button>
+<button class="secondary" onclick="hintLetter()"> Pista / letra</button>
+<button class="secondary" onclick="resetGame()">Reiniciar</button>
+</div>
+<div id="result"></div>
+</div>
+<footer>CRUCIGRAMA | PROGRAMACIÓN</footer>
+</div>
+<script>
+const words=[
+{word:"PROGRAMADOR",r:1,c:0,d:"h",number:1},
+{word:"COMPUTADORA",r:0,c:9,d:"v",number:2},
+{word:"JAVASCRIPT",r:10,c:8,d:"h",number:3},
+{word:"ALGORITMO",r:10,c:11,d:"v",number:4},
+{word:"PROGRAMA",r:18,c:9,d:"h",number:5},
+{word:"PYTHON",r:16,c:9,d:"h",number:6},
+{word:"CODIGO",r:13,c:10,d:"h",number:7},
+{word:"HTML",r:9,c:17,d:"v",number:8},
+{word:"CSS",r:8,c:12,d:"v",number:9},
+{word:"VARIABLE",r:6,c:5,d:"h",number:10},
+{word:"BUG",r:4,c:8,d:"h",number:11},
+{word:"EDITOR",r:5,c:3,d:"h",number:12},
+{word:"PRINT",r:10,c:16,d:"v",number:13},
+{word:"MEMORIA",r:2,c:7,d:"v",number:14}
+];
+const ROWS=19;
+const COLS=19;
+const grid=document.getElementById("grid");
+const wordInput=document.getElementById("wordInput");
+const wordLabel=document.getElementById("wordLabel");
+grid.style.gridTemplateColumns="repeat("+COLS+",32px)";
+grid.style.gridTemplateRows="repeat("+ROWS+",32px)";
+let cells={};
+let numbering={};
+let activeWord=null;
+let lastSelectedCell=null;
+let selectedIndex=0;
+function key(r,c){
+return r+","+c;
+}
+words.forEach(w=>{
+for(let i=0;i<w.word.length;i++){
+let r=w.r+(w.d==="v"?i:0);
+let c=w.c+(w.d==="h"?i:0);
+cells[key(r,c)]=true;
+}
+numbering[key(w.r,w.c)]=w.number;
+});
+for(let r=0;r<ROWS;r++){
+for(let c=0;c<COLS;c++){
+let k=key(r,c);
+let cell=document.createElement("div");
+cell.className="cell";
+cell.dataset.r=r;
+cell.dataset.c=c;
+if(cells[k]){
+let letter=document.createElement("span");
+letter.className="letter";
+cell.appendChild(letter);
+if(numbering[k]){
+let num=document.createElement("span");
+num.className="number";
+num.textContent=numbering[k];
+cell.appendChild(num);
+}
+cell.onclick=function(){
+selectWordAt(r,c);
+};
+}else{
+cell.style.visibility="hidden";
+}
+grid.appendChild(cell);
+}
+}
+function getCell(r,c){
+return grid.querySelector('.cell[data-r="'+r+'"][data-c="'+c+'"]');
+}
+function getLetter(r,c){
+let cell=getCell(r,c);
+return cell?cell.querySelector(".letter"):null;
+}
+function getWordsAt(r,c){
+return words.filter(w=>{
+for(let i=0;i<w.word.length;i++){
+let rr=w.r+(w.d==="v"?i:0);
+let cc=w.c+(w.d==="h"?i:0);
+if(rr===r&&cc===c)return true;
+}
+return false;
+});
+}
+function selectWordAt(r,c){
+let found=getWordsAt(r,c);
+if(!found.length)return;
+let currentCell=key(r,c);
+if(lastSelectedCell===currentCell&&found.length>1){
+selectedIndex=(selectedIndex+1)%found.length;
+}else{
+selectedIndex=0;
+}
+lastSelectedCell=currentCell;
+activeWord=found[selectedIndex];
+document.querySelectorAll(".cell").forEach(cell=>{
+cell.classList.remove("selected");
+});
+for(let i=0;i<activeWord.word.length;i++){
+let rr=activeWord.r+(activeWord.d==="v"?i:0);
+let cc=activeWord.c+(activeWord.d==="h"?i:0);
+let cell=getCell(rr,cc);
+if(cell)cell.classList.add("selected");
+}
+wordLabel.textContent="Palabra "+activeWord.number+" - "+(activeWord.d==="h"?"Horizontal":"Vertical");
+wordInput.value=getWordValue(activeWord);
+wordInput.focus();
+wordInput.select();
+}
+function getWordValue(w){
+let value="";
+for(let i=0;i<w.word.length;i++){
+let r=w.r+(w.d==="v"?i:0);
+let c=w.c+(w.d==="h"?i:0);
+let letter=getLetter(r,c);
+value+=letter?letter.textContent:"";
+}
+return value;
+}
+function fillWord(w,value){
+value=value.toUpperCase().replace(/[^A-ZÑ]/g,"");
+value=value.slice(0,w.word.length);
+for(let i=0;i<w.word.length;i++){
+let r=w.r+(w.d==="v"?i:0);
+let c=w.c+(w.d==="h"?i:0);
+let letter=getLetter(r,c);
+let cell=getCell(r,c);
+if(letter){
+letter.textContent=value[i]||"";
+cell.classList.remove("correct","wrong");
+}
+}
+}
+wordInput.oninput=function(){
+if(!activeWord)return;
+let value=this.value.toUpperCase().replace(/[^A-ZÑ]/g,"");
+this.value=value.slice(0,activeWord.word.length);
+fillWord(activeWord,this.value);
+};
+function checkGame(){
+let correctWords=0;
+let expectedCells={};
+words.forEach(w=>{
+let wordCorrect=true;
+for(let i=0;i<w.word.length;i++){
+let r=w.r+(w.d==="v"?i:0);
+let c=w.c+(w.d==="h"?i:0);
+let k=key(r,c);
+let letter=getLetter(r,c);
+if(!expectedCells[k])expectedCells[k]=[];
+expectedCells[k].push(w.word[i]);
+if(!letter||letter.textContent!==w.word[i]){
+wordCorrect=false;
+}
+}
+if(wordCorrect)correctWords++;
+});
+Object.keys(expectedCells).forEach(k=>{
+let [r,c]=k.split(",").map(Number);
+let letter=getLetter(r,c);
+let cell=getCell(r,c);
+let correct=expectedCells[k].every(value=>letter.textContent===value);
+cell.classList.remove("correct","wrong");
+if(letter.textContent){
+cell.classList.add(correct?"correct":"wrong");
+}
+});
+let result=document.getElementById("result");
+if(correctWords===words.length){
+result.innerHTML="¡Excelente! Completaste todo el crucigrama. ¡100 puntos!";
+}else{
+result.innerHTML="Palabras correctas: "+correctWords+" de "+words.length+". ¡Sigue intentando!";
+}
+}
+function hintLetter(){
+if(!activeWord){
+document.getElementById("result").innerHTML="Selecciona primero una palabra del crucigrama.";
+return;
+}
+for(let i=0;i<activeWord.word.length;i++){
+let r=activeWord.r+(activeWord.d==="v"?i:0);
+let c=activeWord.c+(activeWord.d==="h"?i:0);
+let letter=getLetter(r,c);
+let cell=getCell(r,c);
+if(letter&&letter.textContent!==activeWord.word[i]){
+letter.textContent=activeWord.word[i];
+cell.classList.remove("correct","wrong");
+wordInput.value=getWordValue(activeWord);
+document.getElementById("result").innerHTML="Se reveló una letra de la palabra "+activeWord.number+".";
+return;
+}
+}
+document.getElementById("result").innerHTML="¡Esa palabra ya está completa!";
+}
+function resetGame(){
+document.querySelectorAll(".letter").forEach(letter=>{
+letter.textContent="";
+});
+document.querySelectorAll(".cell").forEach(cell=>{
+cell.classList.remove("correct","wrong","selected");
+});
+wordInput.value="";
+wordLabel.textContent="Selecciona una palabra en el crucigrama";
+document.getElementById("result").innerHTML="";
+activeWord=null;
+lastSelectedCell=null;
+selectedIndex=0;
+}
+</script>
+</template>
 
   <!-- CONTADOR DE VISITAS -->
   <div class="visit-counter" role="status">👁 Visitas a la página: <strong id="visit-count">...</strong><small id="visit-note"></small></div>
@@ -970,6 +1448,12 @@
     function abrirJuegoExtra(id) {
       ocultarTodo();
       document.getElementById(id).classList.remove('hidden');
+      const nombre = id.replace('screen-', '');
+      const frame = document.getElementById('frame-' + nombre);
+      if (!frame.srcdoc) {
+        const tpl = document.getElementById('tpl-' + nombre);
+        frame.srcdoc = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head><body>' + tpl.innerHTML + '</body></html>';
+      }
     }
     function cerrarJuegoExtra() {
       ocultarTodo();
