@@ -294,6 +294,11 @@
     .lt-card.disponible { animation: ltglow 1s infinite alternate; }
     @keyframes ltglow { from { box-shadow: 0 0 3px var(--neon-electric); } to { box-shadow: 0 0 14px var(--neon-electric), 0 0 22px var(--neon-blue); } }
 
+    /* Menú desplegable de juegos */
+    .dd-menu { display: none; flex-direction: column; gap: 8px; padding: 10px; border: 1.5px dashed var(--border-white); border-radius: 10px; }
+    .dd-menu.open { display: flex; }
+    .game-frame { width: 100%; height: 75vh; border: 1.5px solid var(--border-white); border-radius: 12px; background: #fff; margin: 12px 0; }
+
     @keyframes pulse { 0%, 100% { transform: scale(0.8); opacity: 0.4; } 50% { transform: scale(1.25); opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -459,6 +464,24 @@
           <a href="practicas/pokewiki.docx" download class="btn-manual">📘 Manual PokeWiki (descargar) ⬇</a>
         </div>
       </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-tag">10 // JUEGOS HTML</span>
+            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="16" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>
+          </div>
+          <h3>Más juegos</h3>
+          <p>Elige un juego del menú desplegable: adivinanzas de HTML y crucigrama de programación.</p>
+        </div>
+        <div class="btn-group">
+          <button id="dd-btn" class="btn-manual" onclick="toggleMenuJuegos()" aria-expanded="false" aria-controls="dd-juegos">🎮 Elegir un juego <span id="dd-arrow">&nbsp;▾</span></button>
+          <div id="dd-juegos" class="dd-menu">
+            <button class="btn-manual" onclick="abrirJuegoExtra('screen-adivinanzas')">🧩 Adivinanzas HTML</button>
+            <button class="btn-manual" onclick="abrirJuegoExtra('screen-crucigrama')">✏️ Crucigrama de Programación</button>
+          </div>
+        </div>
+      </article>
     </div>
   </main>
 
@@ -519,6 +542,19 @@
     <div class="game-actions"><button class="btn-back" onclick="cerrarLot()">← Volver al catálogo</button></div>
   </section>
 
+  <!-- JUEGOS DEL MENÚ DESPLEGABLE (archivos adivinanzas.html y crucigrama.html en la misma carpeta) -->
+  <section id="screen-adivinanzas" class="game-box sopa-box hidden">
+    <h2>🧩 Adivinanzas HTML</h2>
+    <iframe class="game-frame" src="adivinanzas.html" title="Adivinanzas HTML"></iframe>
+    <div class="game-actions"><button class="btn-back" onclick="cerrarJuegoExtra()">← Volver al catálogo</button></div>
+  </section>
+
+  <section id="screen-crucigrama" class="game-box sopa-box hidden">
+    <h2>✏️ Crucigrama de Programación</h2>
+    <iframe class="game-frame" src="crucigrama.html" title="Crucigrama"></iframe>
+    <div class="game-actions"><button class="btn-back" onclick="cerrarJuegoExtra()">← Volver al catálogo</button></div>
+  </section>
+
   <!-- CONTADOR DE VISITAS -->
   <div class="visit-counter" role="status">👁 Visitas a la página: <strong id="visit-count">...</strong><small id="visit-note"></small></div>
 
@@ -539,7 +575,7 @@
     }
     function ocultarTodo() {
       try { clearInterval(sp.tick); clearInterval(lt.t); if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
-      ['screen-catalog', 'screen-lock', 'screen-sopa', 'screen-aprende', 'screen-lot'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['screen-catalog', 'screen-lock', 'screen-sopa', 'screen-aprende', 'screen-lot', 'screen-adivinanzas', 'screen-crucigrama'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
     function volverInicio() {
       ocultarTodo();
@@ -923,6 +959,21 @@
       if (!lt.mazo.length) { ltEnd(); return; }
       G('lt-msg').textContent += ' ¡Presiona sacar carta para continuar! 💕';
       G('lt-draw').disabled = false;
+    }
+
+    // ---- MENÚ DESPLEGABLE DE JUEGOS ----
+    function toggleMenuJuegos() {
+      const abierto = document.getElementById('dd-juegos').classList.toggle('open');
+      document.getElementById('dd-btn').setAttribute('aria-expanded', abierto);
+      document.getElementById('dd-arrow').innerHTML = abierto ? '&nbsp;▴' : '&nbsp;▾';
+    }
+    function abrirJuegoExtra(id) {
+      ocultarTodo();
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function cerrarJuegoExtra() {
+      ocultarTodo();
+      document.getElementById('screen-catalog').classList.remove('hidden');
     }
 
     // Contador de visitas: prueba dos servicios gratuitos y, si ambos fallan, cuenta solo en este dispositivo.
